@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزان — اعرف النظام الغذائي الذي يناسبك</title>
+<meta name="description" content="اختبار قصير من 9 أسئلة يرشّح لك النظام الغذائي الأنسب من بين 10 أنظمة، مع تقدير السعرات ووجبات يومية جاهزة وإمكانية المقارنة بين الأنظمة.">
+<meta name="theme-color" content="#2b7448">
+<meta property="og:title" content="ميزان — اعرف النظام الغذائي الذي يناسبك">
+<meta property="og:description" content="9 أسئلة قصيرة وترشيح مخصص لنظامك الغذائي، مع سعرات تقديرية ووجبات ليوم كامل.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --sweep{syntax:'<angle>';inherits:false;initial-value:360deg}
+:root{
+  --bg:#f0f5ee;--surface:#ffffff;--ink:#15271d;--muted:#53655a;--line:#d5e0d3;--soft:#e4eee2;
+  --leaf:#2b7448;--leaf-ink:#ffffff;--cta:#c4311c;--cta-ink:#ffffff;
+  --prot:#d65a45;--carb:#e2a93b;--fat:#7c9a3a;--veg:#3b8f5c;
+  --warn-bg:#fff3d6;--warn-ink:#5e3d00;--danger-bg:#fde6e1;--danger-ink:#7f1c0d;--info-bg:#e3eef9;--info-ink:#17436b;
+  --f-display:'Baloo Bhaijaan 2','Cairo',Tahoma,sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0e1712;--surface:#16231b;--ink:#e8f1ea;--muted:#a1b6a7;--line:#2a3d30;--soft:#1d2e24;
+  --leaf:#5fc88a;--leaf-ink:#0b1a11;--cta:#ff7a5f;--cta-ink:#2a0d06;
+  --warn-bg:#33270c;--warn-ink:#ffd98a;--danger-bg:#3a1712;--danger-ink:#ffb3a6;--info-bg:#14283a;--info-ink:#a9d1f5;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.85;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--f-display);line-height:1.4;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding-inline-start:1.3em}
+button,input{font:inherit;color:inherit}
+a{color:var(--leaf)}
+.wrap{width:100%;max-width:1100px;margin-inline:auto;padding-inline:20px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--bg);padding:.5em 1em;border-radius:8px;z-index:100}
+.skip:focus{top:10px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:6px}
+main{flex:1}
+.view{padding-block:36px 64px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.brand i{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--veg) 0 180deg,var(--prot) 180deg 270deg,var(--carb) 270deg 360deg);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--line)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;padding:.35em .9em;border-radius:999px}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--soft);color:var(--ink)}
+.iconbtn{background:transparent;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;display:grid;place-items:center;font-size:1.1rem}
+.iconbtn:hover{background:var(--soft)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:600;padding:.7em 1.5em;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;line-height:1.5;transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.primary{background:var(--cta);color:var(--cta-ink)}
+.btn.green{background:var(--leaf);color:var(--leaf-ink)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);filter:none}
+.btn.sm{padding:.4em 1em;font-size:.95rem}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:10px 30px}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-block:22px}
+.facts-list{list-style:none;padding:0;display:grid;gap:4px;color:var(--muted);font-size:.98rem}
+.facts-list li::before{content:"✓";color:var(--leaf);font-weight:800;margin-inline-end:.6em}
+.resume{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px 16px;margin-bottom:20px}
+.resume p{margin:0;flex:1;min-width:200px}
+.plate-box{display:grid;justify-items:center;gap:22px}
+.plate{--sweep:360deg;position:relative;width:min(340px,78vw);aspect-ratio:1;border-radius:50%;background:var(--surface);box-shadow:0 0 0 10px var(--surface),0 0 0 11px var(--line),0 34px 50px -34px rgba(21,39,29,.5)}
+.plate::before{content:"";position:absolute;inset:16px;border-radius:50%;background:conic-gradient(var(--veg) 0 180deg,var(--prot) 180deg 270deg,var(--carb) 270deg 360deg);-webkit-mask:conic-gradient(#000 var(--sweep),transparent 0);mask:conic-gradient(#000 var(--sweep),transparent 0)}
+.plate::after{content:"";position:absolute;inset:16px;border-radius:50%;background:linear-gradient(var(--surface),var(--surface)) 50% 0/5px 100% no-repeat,linear-gradient(var(--surface),var(--surface)) 0 50%/50% 5px no-repeat}
+.plate span{position:absolute;z-index:2;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1}
+.plate .e1{left:61%;top:36%}.plate .e2{left:20%;top:62%}.plate .e3{left:20%;top:18%}
+.legend{display:grid;gap:6px;font-size:.98rem;color:var(--muted)}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .plate::before{animation:sweep 1.4s cubic-bezier(.2,.7,.2,1) both}
+  .plate span{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .plate .e1{animation-delay:.8s}.plate .e2{animation-delay:1s}.plate .e3{animation-delay:1.2s}
+}
+@keyframes sweep{from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-block:1px solid var(--line)}
+.how li{list-style:none;padding:22px 20px;border-inline-start:1px solid var(--line)}
+.how li:first-child{border-inline-start:none}
+.how b{display:block;font-family:var(--f-display);font-size:1.25rem}
+.how p{margin:0;color:var(--muted);font-size:.98rem}
+.how ol{padding:0;display:contents}
+.strip{margin-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.3em 1em;border-radius:999px;cursor:pointer;font-weight:500;text-decoration:none}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed="true"]{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+.disclaimer{margin-top:34px;padding:14px 18px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);font-size:.97rem}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:start}
+.plate-side{position:sticky;top:90px;text-align:center}
+.plate-prog{position:relative;width:180px;aspect-ratio:1;border-radius:50%;margin-inline:auto;box-shadow:0 0 0 8px var(--surface),0 0 0 9px var(--line)}
+.plate-prog::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--surface)}
+.plate-prog b{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-family:var(--f-display);font-size:1.7rem}
+.plate-prog.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+.plate-side p{margin:22px 0 0;color:var(--muted);font-size:.95rem;line-height:1.7}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px}
+.qcount{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+.qcard h2{font-size:clamp(1.4rem,3vw,1.9rem);outline:none}
+.qcard .sub{color:var(--muted);font-size:.98rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:18px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--leaf)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:focus-within{outline:3px solid var(--leaf);outline-offset:2px}
+.opt.on{border-color:var(--leaf);background:var(--soft)}
+.opt .ico{font-size:1.7rem;line-height:1;flex:none}
+.opt b{display:block;font-weight:600;line-height:1.5}
+.opt small{display:block;color:var(--muted);font-size:.9rem;line-height:1.5}
+.opt::after{content:"";position:absolute;inset-inline-end:12px;top:12px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.opt.on::after{background:var(--leaf);border-color:var(--leaf);box-shadow:inset 0 0 0 3px var(--soft)}
+.opts.multi .opt::after{border-radius:6px}
+.group-t{font-weight:700;margin:22px 0 0;font-family:var(--f-display);font-size:1.1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
+.field label{display:block;font-weight:600;margin-bottom:2px}
+.field .in{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.field .in:focus-within{border-color:var(--leaf)}
+.field input{width:100%;border:none;background:transparent;padding:.55em .8em;font-size:1.15rem;text-align:center;outline:none;min-width:0}
+.field .in span{padding-inline:.9em;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.field .hint{color:var(--danger-ink);font-size:.85rem;min-height:1.4em;margin:2px 0 0;line-height:1.4}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* result */
+.res-top{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:start}
+.lbl{color:var(--leaf);font-weight:700;margin:0 0 4px}
+.res h1{font-size:clamp(1.9rem,4.5vw,2.9rem);outline:none}
+.res h1 .em{font-size:1.1em}
+.tagline{font-size:1.2rem;color:var(--muted)}
+.h3{font-size:1.2rem;margin-top:1.2em}
+.why{display:grid;gap:6px;list-style:none;padding:0}
+.why li::before{content:"✓";color:var(--leaf);font-weight:800;margin-inline-end:.6em}
+.ring{--v:80;position:relative;width:150px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--leaf) calc(var(--v)*1%),var(--soft) 0);display:grid;place-content:center;text-align:center;line-height:1.2}
+.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bg)}
+.ring b,.ring span{position:relative}
+.ring b{font-family:var(--f-display);font-size:2rem}
+.ring span{font-size:.9rem;color:var(--muted)}
+.sec{margin-top:40px}
+.sec>h2{margin-bottom:.6em}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px}
+.plan-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:34px;align-items:center}
+.donut{position:relative;width:200px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center}
+.donut::before{content:"";position:absolute;inset:28px;border-radius:50%;background:var(--surface)}
+.donut div{position:relative;line-height:1.3}
+.donut b{display:block;font-family:var(--f-display);font-size:2.1rem}
+.donut span{font-size:.9rem;color:var(--muted)}
+.macros{list-style:none;padding:0;display:grid;gap:12px;max-width:260px}
+.macros li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}
+.macros i{width:14px;height:14px;border-radius:4px}
+.macros small{grid-column:2/4;color:var(--muted);margin-top:-8px;font-size:.88rem}
+.macros span{font-weight:700;font-family:var(--f-display);font-size:1.15rem}
+.facts{margin:0;display:grid;gap:12px}
+.facts dt{color:var(--muted);font-size:.9rem}
+.facts dd{margin:0;font-weight:600}
+.note{color:var(--muted);font-size:.92rem;margin:18px 0 0}
+.meals{list-style:none;padding:0;display:grid;border-top:1px solid var(--line)}
+.meals li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.meals b{font-family:var(--f-display);font-size:1.1rem}
+.swaps{margin-top:14px;display:grid;gap:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols>div{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--surface)}
+.cols h3{display:flex;align-items:center;gap:8px}
+.cols ul{display:grid;gap:4px}
+.cols .yes h3{color:var(--leaf)}
+.cols .nope h3{color:var(--cta)}
+.steps{display:grid;gap:12px;padding-inline-start:1.5em}
+.steps li::marker{font-family:var(--f-display);font-weight:800;color:var(--leaf)}
+.alert{padding:14px 18px;border-radius:14px;margin-bottom:10px;font-size:.98rem;line-height:1.7}
+.alert.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.alert.danger{background:var(--danger-bg);color:var(--danger-ink)}
+.alert.info{background:var(--info-bg);color:var(--info-ink)}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alt{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:16px 18px;background:var(--surface)}
+.alt .em{font-size:2rem;grid-row:span 2}
+.alt h3{margin:0;font-size:1.1rem}
+.alt p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6;grid-column:2}
+.alt .pct{font-family:var(--f-display);font-size:1.5rem;color:var(--leaf);grid-row:1;grid-column:3}
+.alt .btn{grid-column:3;grid-row:2}
+details.blk{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:12px 18px}
+details.blk summary{cursor:pointer;font-weight:600}
+details.blk li{margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.msg-card{max-width:720px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px}
+.msg-card h1{font-size:clamp(1.6rem,4vw,2.3rem);outline:none}
+
+/* explore */
+.page-head{max-width:46em;margin-bottom:22px}
+.page-head p{color:var(--muted)}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.search{flex:1;min-width:220px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.5em 1.2em}
+.search:focus{outline:none;border-color:var(--leaf)}
+.count{color:var(--muted);font-size:.92rem;margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.dcard{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}
+.dcard header{display:flex;align-items:center;gap:12px}
+.dcard .em{font-size:2.2rem;line-height:1}
+.dcard h3{margin:0;font-size:1.15rem}
+.dcard .tag{color:var(--muted);font-size:.95rem;line-height:1.6;margin:0}
+.mbar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px}
+.mbar i{display:block}
+.mini{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.88rem}
+.mini div{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.mini dt{color:var(--muted)}
+.mini dd{margin:0;letter-spacing:1px;color:var(--leaf)}
+.dcard .acts{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.cmpbox{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.95rem}
+.cmpbox input{width:18px;height:18px;accent-color:var(--leaf)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:20px}
+.cmpbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding:12px 20px}
+.cmpbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
+.cmpbar p{margin:0;flex:1;min-width:160px}
+.cmpbar .btn.ghost{color:var(--bg);border-color:rgba(255,255,255,.35)}
+.cmpbar .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* dialog */
+dialog{border:none;border-radius:28px;padding:0;width:min(780px,94vw);max-height:90vh;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,18,12,.6)}
+.dlg{padding:28px;max-height:90vh;overflow:auto;position:relative}
+.dlg .x{position:absolute;inset-inline-start:16px;top:16px}
+.dlg h2{padding-inline-start:52px;margin-bottom:4px}
+.dlg .cols{margin-top:14px}
+.dlg .cols>div{background:var(--bg)}
+.dlg-sec{margin-top:22px}
+.dlg-sec h3{margin-bottom:6px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 20px;margin:10px 0 0}
+.rates div{display:flex;justify-content:space-between;gap:10px}
+.rates dt{color:var(--muted)}
+.rates dd{margin:0;color:var(--leaf);letter-spacing:1px}
+.tablewrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:.96rem;line-height:1.6}
+th{font-family:var(--f-display);font-weight:700}
+tbody th{color:var(--muted);font-family:var(--f-body);font-weight:500;white-space:nowrap}
+td .dots{color:var(--leaf);letter-spacing:1px}
+
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-family:var(--f-display);font-size:1.12rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--leaf)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer p{margin:0;max-width:44em}
+footer button{background:none;border:none;color:var(--leaf);cursor:pointer;text-decoration:underline;padding:0}
+.toast{position:fixed;bottom:84px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:.6em 1.3em;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .plate-box{order:-1}
+  .plate{width:min(250px,64vw)}
+  .quiz{grid-template-columns:1fr;gap:18px}
+  .plate-side{position:static;display:flex;align-items:center;gap:16px;text-align:start}
+  .plate-prog{width:84px;margin:0}
+  .plate-prog b{font-size:1.1rem}
+  .plate-prog::after{inset:30%}
+  .plate-side p{margin:0}
+  .plan-grid{grid-template-columns:1fr;justify-items:center;text-align:start}
+  .plan-grid>*{width:100%}
+  .donut{margin-inline:auto;width:min(200px,60vw)}
+  .res-top{grid-template-columns:1fr}
+  .ring{order:-1;width:110px}
+  .ring b{font-size:1.5rem}
+  .ring::before{inset:11px}
+  .how{grid-template-columns:1fr}
+  .how li{border-inline-start:none;border-top:1px solid var(--line)}
+  .how li:first-child{border-top:none}
+  .cols,.alts{grid-template-columns:1fr}
+  .meals li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:640px){
+  .top .wrap{gap:6px 10px}
+  .brand{order:1}
+  .top .iconbtn{order:2}
+  .nav{order:3;width:100%}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .qcard{padding:20px 16px;border-radius:22px}
+  .plan{padding:20px 16px}
+  .dlg{padding:20px 16px}
+}
+@media print{
+  .top,footer,.actions,.cmpbar,.qnav,.toast,.skip{display:none!important}
+  body{background:#fff;color:#000}
+  .view{padding:0}
+  .plan,.cols>div,.alt{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" data-act="go" data-v="home"><i aria-hidden="true"></i>ميزان</a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#home" data-act="go" data-v="home">الرئيسية</a>
+      <a href="#quiz" data-act="go" data-v="quiz">الاختبار</a>
+      <a href="#result" data-act="go" data-v="result" id="navResult" hidden>نتيجتي</a>
+      <a href="#explore" data-act="go" data-v="explore">الأنظمة</a>
+      <a href="#faq" data-act="go" data-v="faq">أسئلة شائعة</a>
+    </nav>
+    <button class="iconbtn" type="button" data-act="theme" aria-label="تبديل الوضع الداكن"><span aria-hidden="true">🌓</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- الرئيسية -->
+  <section id="view-home" class="view">
+    <div class="wrap">
+      <div id="resume" class="resume" hidden>
+        <p>لديك نتيجة محفوظة على هذا الجهاز من اختبار سابق.</p>
+        <button class="btn green sm" type="button" data-act="go" data-v="result">عرض نتيجتي</button>
+      </div>
+      <div class="hero">
+        <div>
+          <h1 tabindex="-1" style="outline:none">اعرف النظام الغذائي الذي يناسبك فعلًا</h1>
+          <p class="lead">أجب عن 9 أسئلة قصيرة عن جسمك وهدفك وعاداتك، وسنرشّح لك الأنسب من بين 10 أنظمة غذائية، مع تقدير لسعراتك ووجبات ليوم كامل بأطعمة مألوفة.</p>
+          <div class="cta-row">
+            <button class="btn primary" type="button" data-act="start">ابدأ الاختبار</button>
+            <button class="btn ghost" type="button" data-act="go" data-v="explore">تصفّح الأنظمة</button>
+          </div>
+          <ul class="facts-list">
+            <li>يستغرق دقيقتين تقريبًا</li>
+            <li>بياناتك تُعالج داخل متصفحك ولا تُرسل لأي جهة</li>
+            <li>توصية تثقيفية عامة وليست وصفة طبية</li>
+          </ul>
+        </div>
+        <div class="plate-box" aria-hidden="true">
+          <div class="plate"><span class="e1">🥗</span><span class="e2">🍗</span><span class="e3">🌾</span></div>
+          <div class="legend">
+            <div><i style="background:var(--veg)"></i>نصف الطبق خضروات وفاكهة</div>
+            <div><i style="background:var(--prot)"></i>ربع الطبق بروتين</div>
+            <div><i style="background:var(--carb)"></i>ربع الطبق حبوب كاملة</div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="how" aria-label="كيف يعمل الاختبار">
+        <li><b>1. أجب عن الأسئلة</b><p>الهدف والنشاط والحالة الصحية والحساسية وأسلوبك في الأكل.</p></li>
+        <li><b>2. اعرف ترشيحك</b><p>نرتّب الأنظمة حسب توافقها معك ونستبعد ما لا يناسب حالتك.</p></li>
+        <li><b>3. ابدأ بخطة ليوم كامل</b><p>سعرات تقديرية ونسب البروتين والكربوهيدرات والدهون ووجبات جاهزة.</p></li>
+      </ol>
+
+      <div class="strip">
+        <h2>الأنظمة التي يغطيها الموقع</h2>
+        <div class="chips" id="homeChips"></div>
+      </div>
+      <p class="disclaimer">هذا الموقع للتثقيف الغذائي العام ولا يغني عن الطبيب أو أخصائي التغذية. إن كنت حاملًا أو مرضعًا، أو لديك مرض مزمن، أو أقل من 18 عامًا، فاستشر مختصًا قبل أي تغيير في طعامك.</p>
+    </div>
+  </section>
+
+  <!-- الاختبار -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="wrap quiz">
+      <aside class="plate-side">
+        <div class="plate-prog" id="plateProg" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-label="تقدّم الاختبار"><b id="plateTxt"></b></div>
+        <p id="plateCap">طبقك يمتلئ مع كل إجابة.</p>
+      </aside>
+      <div class="qcard">
+        <p class="qcount" id="qCount"></p>
+        <form id="qForm" novalidate><div id="qBody"></div></form>
+        <div class="qnav">
+          <button class="btn ghost" type="button" data-act="back">السابق</button>
+          <button class="btn primary" type="button" data-act="next" id="qNext">التالي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="view-result" class="view" hidden></section>
+
+  <!-- الاستكشاف -->
+  <section id="view-explore" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <h1 tabindex="-1" style="outline:none;font-size:clamp(1.8rem,4vw,2.6rem)">كل الأنظمة الغذائية</h1>
+        <p>اطّلع على كل نظام: كيف يعمل، مزاياه وعيوبه، وما يُؤكل وما يُقلَّل، ثم اختر حتى 3 أنظمة وقارن بينها.</p>
+      </div>
+      <div class="tools">
+        <input class="search" id="search" type="search" placeholder="ابحث عن نظام (مثال: ضغط، نباتي، سريع)" aria-label="بحث في الأنظمة">
+      </div>
+      <div class="chips" id="filters" role="group" aria-label="تصفية الأنظمة"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- أسئلة شائعة -->
+  <section id="view-faq" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head"><h1 tabindex="-1" style="outline:none;font-size:clamp(1.8rem,4vw,2.6rem)">أسئلة شائعة</h1></div>
+      <div class="faq">
+        <details><summary>هل نتيجة الاختبار بديل عن زيارة الطبيب؟</summary><p>لا. النتيجة ترشيح تثقيفي عام مبني على إجاباتك فقط، ولا يعرف الموقع تحاليلك أو أدويتك. إن كان لديك مرض مزمن أو تتناول أدوية أو كنتَ حاملًا أو أقل من 18 عامًا، فضع خطتك مع طبيب أو أخصائي تغذية.</p></details>
+        <details><summary>كيف تُحسب السعرات المقدّرة؟</summary><p>نقدّر معدل الحرق الأساسي بمعادلة ميفلين–سان جيور من العمر والطول والوزن والجنس، ثم نضربه في معامل مستوى النشاط. بعدها نعدّله حسب هدفك: نقص نحو 20% للإنقاص (مع حد أدنى آمن)، وزيادة 10–15% لبناء العضلات أو زيادة الوزن. هذه أرقام تقريبية قد يختلف جسمك عنها، فجرّبها 2–3 أسابيع ثم عدّل.</p></details>
+        <details><summary>هل تُرسل بياناتي إلى أي مكان؟</summary><p>لا. كل الحسابات تتم داخل متصفحك. نحفظ آخر إجاباتك على جهازك فقط ليسهل الرجوع إليها، ويمكنك مسحها في أي وقت من رابط "مسح بياناتي" أسفل الصفحة. لا نحفظ شيئًا إن ذكرتَ تاريخًا مع اضطرابات الأكل أو كان عمرك أقل من 18 أو كنتِ حاملًا.</p></details>
+        <details><summary>كم أفقد من الوزن أسبوعيًا بشكل آمن؟</summary><p>الوتيرة الواقعية لمعظم الناس هي 0.25 إلى 0.75 كجم أسبوعيًا. الخسارة الأسرع في أول أسبوع غالبًا ماء وليست دهونًا، والاستعجال يزيد خطر فقدان العضلات واستعادة الوزن.</p></details>
+        <details><summary>هل يمكنني الجمع بين نظامين؟</summary><p>أحيانًا نعم، مثل حمية البحر المتوسط مع الصيام المتقطع. لكن ابدأ بنظام واحد حتى يستقر، وتجنّب الجمع بين نظامين صارمين (كالكيتو مع صيام طويل) دون إشراف مختص.</p></details>
+        <details><summary>ماذا لو كانت لديّ حساسية غذائية؟</summary><p>اختر الحساسية في سؤال القيود الغذائية وسنعرض لك بدائل مناسبة. لكن قوائم الأطعمة هنا إرشادية، فتحقق دائمًا من مكوّنات المنتجات، وراجع طبيب الحساسية عند أي شك.</p></details>
+        <details><summary>متى أرى النتائج؟</summary><p>عادةً يظهر الفرق في الطاقة والشبع خلال أسبوعين، ويظهر تغيّر الوزن والمقاسات خلال 4–8 أسابيع. المهم هو الاستمرارية: النظام الذي تستطيع الالتزام به أفضل من نظام ممتاز تتركه بعد أسبوعين.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ميزان محتوى تثقيفي عام ولا يغني عن استشارة الطبيب أو أخصائي التغذية. في حالات الحمل والرضاعة والأمراض المزمنة والأطفال والمراهقين استشر مختصًا قبل أي تغيير غذائي.</p>
+    <button type="button" data-act="clear">مسح بياناتي المحفوظة</button>
+  </div>
+</footer>
+
+<div class="cmpbar" id="cmpBar" hidden>
+  <div class="wrap">
+    <p id="cmpTxt"></p>
+    <button class="btn green sm" type="button" data-act="cmp-open" id="cmpGo">قارن الآن</button>
+    <button class="btn ghost sm" type="button" data-act="cmp-clear">مسح الاختيار</button>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">يحتاج هذا الموقع إلى تفعيل جافاسكريبت ليعمل.</p></noscript>
+
+<script>
+(()=>{
+'use strict';
+
+/* ---------- أدوات ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const N=n=>Math.round(n).toLocaleString('en-US');
+const has=(a,c)=>a.conditions.includes(c);
+const no=(a,r)=>a.restrictions.includes(r);
+const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+const li=arr=>arr.map(x=>`<li>${x}</li>`).join('');
+const KEY='mizan.answers.v1',THEME='mizan.theme';
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+
+/* ---------- بيانات الأنظمة ---------- */
+const DIETS=[
+{
+  id:'balanced',name:'الطبق الصحي المتوازن',emoji:'🍽️',
+  tag:'أساس مرن يناسب معظم الناس ولا يحرمك من شيء',
+  desc:'ليس "رجيمًا" بالمعنى الصارم، بل طريقة لتوزيع الطبق: نصفه خضروات وفاكهة، وربعه بروتين، وربعه حبوب كاملة، مع دهون صحية بكمية معتدلة. تحصل على كل العناصر الغذائية وتتحكم في الكميات دون عدّ دقيق للسعرات.',
+  how:'تقسّم كل وجبة رئيسية إلى ثلاثة أجزاء: نصف طبق خضروات وفاكهة، وربع طبق بروتين (دجاج، سمك، بيض، بقوليات)، وربع طبق نشويات كاملة (أرز بني، برغل، خبز أسمر). تشرب الماء بدل المشروبات المحلاة، وتترك الحلويات والمقليات للمناسبات.',
+  cats:['weight','heart','easy'],
+  rate:{diff:1,speed:3,cost:2,flex:5,sust:5},macros:{p:20,c:50,f:30},
+  pros:['سهل الفهم والتطبيق مع العائلة','لا يستبعد أي مجموعة غذائية','مناسب كأسلوب حياة طويل المدى','أقل خطرًا لنقص العناصر الغذائية'],
+  cons:['النتائج أبطأ من الأنظمة الصارمة','يحتاج انتباهًا لأحجام الحصص','قد لا يكفي وحده لحالة مرضية تحتاج خطة علاجية'],
+  eat:['خضروات متنوعة الألوان','فواكه كاملة','حبوب كاملة: خبز أسمر، شوفان، برغل، أرز بني','بقوليات: فول، عدس، حمص','دجاج وسمك وبيض','ألبان قليلة الدسم','زيت زيتون ومكسرات بكمية معتدلة'],
+  limit:['المشروبات المحلاة والعصائر المعبأة','المقليات والوجبات السريعة','الحلويات والمخبوزات المحلاة','اللحوم المصنعة (سجق، بسطرمة، لانشون)','الإفراط في الخبز الأبيض'],
+  notfor:['من يحتاج خطة علاجية لمرض مزمن دون متابعة طبية'],
+  menu:[['الإفطار','فول مدمس بزيت الزيتون والليمون مع نصف رغيف بلدي أسمر، وطبق خيار وطماطم'],['الغداء','صدر دجاج مشوي، ثلاثة أرباع كوب أرز بني، سلطة خضراء كبيرة وطبق خضار مطبوخ'],['وجبة خفيفة','ثمرة فاكهة مع حفنة لوز أو كوب زبادي سادة'],['العشاء','بيضتان مسلوقتان مع زبادي وخيار وسلطة وشريحة توست أسمر']],
+  start:['اقسم طبقك بهذا الشكل في وجبة واحدة يوميًا، ثم عمّمه على باقي الوجبات','استبدل المشروبات المحلاة بالماء أو الشاي بلا سكر لمدة أسبوعين','جهّز وجباتك الخفيفة مسبقًا (فاكهة، مكسرات، زبادي) كي لا تلجأ للجاهز'],
+  base:55,
+  rules:[
+    [a=>['maintain','health'].includes(a.goal),10,'يناسب هدفك في الحفاظ على صحتك وتحسين عاداتك'],
+    [a=>a.style==='flexible',14,'تفضّل نظامًا مرنًا بلا حرمان، وهذا جوهر الطبق المتوازن'],
+    [a=>a.style==='moderate',8,null],
+    [a=>a.style==='strict',-8,null],
+    [a=>a.carbs==='high',8,'لا تريد الاستغناء عن الخبز والأرز، وهذا النظام يبقيهما بكميات معتدلة'],
+    [a=>a.budget==='low',5,'اقتصادي ويعتمد على مكوّنات متاحة'],
+    [a=>a.goal==='lose',6,'يحقق نقصًا تدريجيًا في الوزن دون حرمان'],
+    [a=>a.goal==='gain',6,null],
+    [a=>a.goal==='muscle',4,null]
+  ],
+  block:()=>null
+},
+{
+  id:'mediterranean',name:'حمية البحر المتوسط',emoji:'🫒',
+  tag:'زيت زيتون وخضار وسمك: الأقرب لصحة القلب',
+  desc:'نمط أكل تقليدي في دول البحر المتوسط يعتمد على الخضروات والبقوليات والحبوب الكاملة والأسماك وزيت الزيتون، مع قليل من اللحوم الحمراء والحلويات. من أكثر الأنظمة دراسةً وارتباطًا بصحة القلب.',
+  how:'اجعل زيت الزيتون دهنك الأساسي، وكُل السمك مرتين أسبوعيًا على الأقل، وأكثر من البقوليات والخضروات في كل وجبة، واجعل اللحوم الحمراء قليلة جدًا (مرات قليلة في الشهر)، واستبدل الحلوى بالفاكهة.',
+  cats:['weight','heart','easy'],
+  rate:{diff:2,speed:3,cost:3,flex:4,sust:5},macros:{p:18,c:45,f:37},
+  pros:['مدعوم بأبحاث قوية لصحة القلب','لذيذ ومتنوع وسهل الاستمرار','مناسب للعائلة وللأكل خارج المنزل','يدعم الوزن الصحي على المدى الطويل'],
+  cons:['السمك والمكسرات وزيت الزيتون الجيد قد تكون مكلفة','خسارة الوزن أبطأ نسبيًا','سعرات الزيت والمكسرات تحتاج انتباهًا للكميات'],
+  eat:['زيت زيتون بكر','أسماك مرتين أسبوعيًا أو أكثر','خضروات وسلطات وفيرة','بقوليات: عدس، حمص، فول','حبوب كاملة: برغل، فريكة، خبز أسمر','مكسرات وبذور','زبادي وجبن قليل الدسم','فواكه طازجة'],
+  limit:['اللحوم الحمراء والمصنعة','السكريات والحلويات','الدقيق الأبيض المكرر','السمن والزبدة بكثرة','المشروبات المحلاة'],
+  notfor:['من لديه حساسية من الأسماك أو المكسرات (يحتاج بدائل)','من ميزانيته محدودة جدًا (يمكن التكيّف بالبقوليات والسردين)'],
+  menu:[['الإفطار','زبادي سادة مع شوفان وجوز وملعقة صغيرة عسل وثمرة'],['الغداء','سمك مشوي مع سلطة بزيت الزيتون والليمون وبرغل مسلوق'],['وجبة خفيفة','حفنة مكسرات غير مملحة وثمرة فاكهة'],['العشاء','شوربة عدس مع سلطة خضراء وقطعة جبنة قريش']],
+  start:['اجعل زيت الزيتون دهن الطبخ والسلطة بدلًا من السمن والزبدة','أضف وجبتي سمك أسبوعيًا (السردين والماكريل خيارات اقتصادية)','استبدل وجبة لحوم واحدة أسبوعيًا بوجبة بقوليات'],
+  base:55,
+  rules:[
+    [a=>a.goal==='health',14,'مثالي لتحسين صحتك العامة وصحة القلب'],
+    [a=>a.goal==='maintain',8,'يناسب هدف الحفاظ على الوزن بنمط حياة صحي'],
+    [a=>a.goal==='lose',6,'يعطي نتائج جيدة في الوزن على المدى الطويل'],
+    [a=>has(a,'cholesterol'),14,'مدعوم علميًا لصحة القلب والكوليسترول'],
+    [a=>has(a,'pressure'),8,'يفيد ضغط الدم بما فيه من خضار وزيت زيتون'],
+    [a=>has(a,'diabetes'),6,'مناسب لمرضى السكري بنشوياته الكاملة ودهونه الصحية'],
+    [a=>a.style==='moderate',5,null],
+    [a=>a.style==='flexible',4,null],
+    [a=>a.budget==='low',-6,null],
+    [a=>no(a,'fish'),-8,null],
+    [a=>no(a,'nuts'),-4,null],
+    [a=>no(a,'vegetarian'),-3,null],
+    [a=>a.time==='low',-3,null],
+    [a=>['gain','muscle'].includes(a.goal),-6,null]
+  ],
+  block:()=>null
+},
+{
+  id:'dash',name:'نظام داش لضغط الدم',emoji:'🫀',
+  tag:'يخفض الضغط بتقليل الملح وزيادة الخضار والفاكهة',
+  desc:'نظام طوّره المعهد الوطني الأمريكي للقلب والرئة والدم لخفض ضغط الدم المرتفع. يركّز على الخضروات والفواكه والألبان قليلة الدسم والحبوب الكاملة، ويقلّل الملح والدهون المشبعة والسكريات.',
+  how:'اجعل الصوديوم أقل من 2300 ملجم يوميًا (نحو ملعقة صغيرة ملح من كل المصادر)، وارفع حصص الخضار والفاكهة إلى 4–5 يوميًا لكل منهما، وتناول ألبانًا قليلة الدسم وحبوبًا كاملة، وقلّل اللحوم الحمراء والحلويات.',
+  cats:['heart'],
+  rate:{diff:2,speed:2,cost:2,flex:3,sust:4},macros:{p:20,c:52,f:28},
+  pros:['خفض ضغط الدم مثبت علميًا خلال أسابيع','يفيد القلب والكوليسترول','لا يتطلب مكملات أو منتجات خاصة','مناسب لكل أفراد العائلة'],
+  cons:['يتطلب قراءة الملصقات وتقليل الملح تدريجيًا','المخللات والأطعمة المعلبة المحببة يجب تقليلها','قد يحتاج تعديلًا مع أمراض الكلى (البوتاسيوم)'],
+  eat:['خضروات وفواكه طازجة بكثرة','حبوب كاملة','ألبان قليلة الدسم','دجاج وسمك وبقوليات','مكسرات وبذور غير مملحة','أعشاب وتوابل وليمون بدل الملح'],
+  limit:['الملح المضاف على الأكل','المخللات والجبن المالح (رومي، قديمة، فيتا)','الأطعمة المعلبة والمصنعة والشوربة الجاهزة','الشيبسي والمقرمشات المملحة','اللحوم المصنعة','الحلويات والمشروبات المحلاة'],
+  notfor:['مرضى الكلى إلا بإشراف الطبيب (قد يلزم ضبط البوتاسيوم)','من يتناول أدوية الضغط ثم يغيّر نظامه دون علم طبيبه'],
+  menu:[['الإفطار','شوفان بالحليب قليل الدسم مع موزة وقرفة وحفنة جوز'],['الغداء','دجاج مشوي بالليمون والأعشاب مع أرز بني وخضار سوتيه بدون ملح زائد'],['وجبة خفيفة','ثمرة فاكهة وزبادي سادة'],['العشاء','سمك مشوي مع بطاطس مسلوقة وسلطة كبيرة']],
+  start:['أزل المملحة من الطاولة وتبّل بالليمون والثوم والأعشاب','اقرأ ملصق الصوديوم على المعلبات واختر الأقل','أضف حصة خضار وحصة فاكهة لكل وجبة رئيسية'],
+  base:38,
+  rules:[
+    [a=>has(a,'pressure'),42,'صُمّم خصيصًا لخفض ضغط الدم المرتفع الذي ذكرته'],
+    [a=>has(a,'cholesterol'),14,'يدعم صحة القلب ويقلل الدهون المشبعة'],
+    [a=>a.goal==='health',6,'يحسّن مؤشرات صحتك العامة'],
+    [a=>a.goal==='lose',6,null],
+    [a=>has(a,'diabetes'),6,null],
+    [a=>a.style==='moderate',5,null],
+    [a=>has(a,'kidney'),-12,null],
+    [a=>no(a,'dairy'),-4,null],
+    [a=>a.time==='low',-2,null],
+    [a=>['gain','muscle'].includes(a.goal),-8,null]
+  ],
+  block:()=>null
+},
+{
+  id:'lowcarb',name:'منخفض الكربوهيدرات',emoji:'🥩',
+  tag:'تقليل النشويات والسكريات مع بروتين وخضار أكثر',
+  desc:'يقلل الخبز والأرز والمكرونة والسكريات ليحل محلها البروتين والخضروات والدهون الصحية. يساعد كثيرين على الشبع وخسارة الوزن وضبط سكر الدم، دون الوصول إلى صرامة الكيتو.',
+  how:'اجعل الكربوهيدرات نحو ربع سعراتك (غالبًا 100–150 جم يوميًا)، وأكثرها من الخضار والبقوليات والفاكهة والحبوب الكاملة. ارفع البروتين، وقلّل السكر والدقيق الأبيض والمشروبات المحلاة.',
+  cats:['weight','diabetes'],
+  rate:{diff:3,speed:4,cost:3,flex:3,sust:3},macros:{p:30,c:25,f:45},
+  pros:['يزيد الشبع ويقلل الجوع','نتائج جيدة في الأشهر الأولى','يساعد كثيرين على ضبط سكر الدم','أكثر مرونة من الكيتو'],
+  cons:['صعب على محبي الخبز والأرز والمكرونة','قد يسبب صداعًا وتعبًا في الأيام الأولى','قد تقل الألياف إن لم تُكثر من الخضار','ليس مثاليًا لمن يتمرن بشدة'],
+  eat:['بيض ولحوم بيضاء وسمك','خضروات ورقية وغير نشوية','جبن وزبادي سادة','بقوليات بكميات محسوبة','مكسرات وبذور','زيت زيتون وأفوكادو','توت وتفاح وبرتقال بكميات معتدلة'],
+  limit:['السكر والحلويات والعصائر','الخبز الأبيض والمكرونة والأرز بكميات كبيرة','البطاطس المقلية','الدقيق الأبيض ومخبوزاته','المشروبات الغازية'],
+  notfor:['مرضى الكلى','من لديه تاريخ مع اضطرابات الأكل','مرضى السكري الذين يستخدمون الإنسولين أو أدوية خافضة للسكر دون متابعة الطبيب'],
+  menu:[['الإفطار','عجة بيض بالسبانخ والطماطم مع جبنة قريش وخيار'],['الغداء','كفتة أو دجاج مشوي مع سلطة كبيرة وخضار سوتيه وربع كوب أرز'],['وجبة خفيفة','زبادي سادة مع حفنة لوز'],['العشاء','سمك مشوي مع بروكلي وسلطة بزيت الزيتون']],
+  start:['ابدأ بتقليل المشروبات المحلاة والحلويات قبل الخبز والأرز','اجعل نصف طبقك خضارًا غير نشوي حتى لا تقل الألياف','تدرّج في التقليل واشرب ماءً كافيًا لتخفيف الصداع والتعب المحتمل في الأيام الأولى'],
+  base:45,
+  rules:[
+    [a=>a.goal==='lose',16,'فعّال في إنقاص الوزن لمن يفضّل تقليل النشويات'],
+    [a=>has(a,'diabetes'),12,'تقليل الكربوهيدرات يساعد على ضبط سكر الدم (بإشراف طبيبك)'],
+    [a=>has(a,'pcos'),8,'يُستخدم كثيرًا لتحسين الأعراض مع تكيّس المبايض'],
+    [a=>a.carbs==='low',12,'تستطيع الابتعاد عن النشويات بسهولة'],
+    [a=>a.carbs==='mid',3,null],
+    [a=>a.carbs==='high',-22,null],
+    [a=>a.style==='strict',4,null],
+    [a=>a.style==='flexible',-4,null],
+    [a=>a.goal==='gain',-25,null],
+    [a=>a.goal==='muscle',-10,null],
+    [a=>a.activity>=4,-8,null],
+    [a=>has(a,'kidney'),-15,null],
+    [a=>has(a,'cholesterol'),-4,null]
+  ],
+  block:a=>a.bmi<18.5?'مؤشر كتلة جسمك أقل من المعدل الطبيعي، ولا يُنصح بأنظمة هدفها خسارة الوزن':null
+},
+{
+  id:'keto',name:'الكيتو',emoji:'🥑',
+  tag:'نظام صارم: كربوهيدرات شبه معدومة ودهون عالية',
+  desc:'يخفض الكربوهيدرات إلى نحو 20–50 جم يوميًا ويرفع الدهون بشدة ليدخل الجسم حالة "الكيتوزية" فيحرق الدهون كوقود. يعطي نتائج سريعة نسبيًا لكنه الأصعب في الالتزام ويحتاج متابعة طبية.',
+  how:'تتناول لحومًا وأسماكًا وبيضًا ودهونًا صحية وخضروات ورقية فقط تقريبًا، وتستبعد الخبز والأرز والبقوليات والفواكه الحلوة والسكر. يحتاج الجسم من أسبوع إلى أسبوعين للتأقلم، وقد تظهر أعراض مؤقتة كالصداع والإرهاق.',
+  cats:['weight'],
+  rate:{diff:5,speed:5,cost:4,flex:1,sust:2},macros:{p:20,c:5,f:75},
+  pros:['فقدان وزن سريع نسبيًا في البداية','يقلل الجوع لدى كثيرين','قد يحسّن سكر الدم تحت إشراف طبي'],
+  cons:['صعب جدًا في الحياة الاجتماعية على المدى الطويل','أعراض بداية مزعجة (إنفلونزا الكيتو)','قد يرفع الكوليسترول الضار لدى بعض الناس','خطر نقص الألياف والفيتامينات','استعادة الوزن شائعة عند التوقف'],
+  eat:['بيض ولحوم وأسماك وسلمون','أفوكادو وزيت زيتون وزبدة','جبن كامل الدسم','خضروات ورقية وبروكلي وكوسا','مكسرات بكميات محسوبة'],
+  limit:['كل أنواع الخبز والأرز والمكرونة','البقوليات والبطاطس','أغلب الفواكه الحلوة','السكر والعصائر','المنتجات المحلاة'],
+  notfor:['أمراض الكلى والكبد والبنكرياس','السكري من النوع الأول أو من يتناول أدوية السكر دون إشراف','الحوامل والمرضعات والأطفال والمراهقون','من لديه تاريخ مع اضطرابات الأكل','من لديه ارتفاع شديد في الكوليسترول الضار'],
+  menu:[['الإفطار','بيضتان مقليتان بزيت الزيتون مع نصف أفوكادو'],['الغداء','سلمون أو دجاج بجلده مع سلطة ورقية وبروكلي بالزبدة'],['وجبة خفيفة','جبنة وزيتون أو حفنة مكسرات'],['العشاء','لحم مشوي مع سبانخ بالكريمة أو كوسا سوتيه']],
+  start:['استشر طبيبك قبل البدء، خاصة إن كنت تتناول أي أدوية','اشرب سوائل كافية لتقليل أعراض التأقلم','لا تجعله نظامًا دائمًا دون متابعة؛ حدّد مدة تجربة وخطة للعودة التدريجية للنشويات'],
+  base:25,
+  rules:[
+    [a=>a.goal==='lose',14,'يعطي نتائج سريعة نسبيًا في إنقاص الوزن'],
+    [a=>a.carbs==='low',14,'تستطيع الاستغناء عن النشويات بسهولة'],
+    [a=>a.carbs==='high',-35,null],
+    [a=>a.carbs==='mid',-10,null],
+    [a=>a.style==='strict',10,'تفضّل القواعد الصارمة والنتائج الأسرع'],
+    [a=>a.style==='flexible',-15,null],
+    [a=>a.style==='moderate',-5,null],
+    [a=>a.activity>=4,-6,null],
+    [a=>has(a,'diabetes'),-20,null],
+    [a=>has(a,'pressure'),-4,null],
+    [a=>has(a,'cholesterol'),-10,null],
+    [a=>has(a,'digestive'),-6,null],
+    [a=>no(a,'vegetarian'),-14,null],
+    [a=>no(a,'dairy'),-8,null],
+    [a=>no(a,'nuts'),-4,null],
+    [a=>['gain','muscle'].includes(a.goal),-40,null],
+    [a=>a.budget==='low',-6,null],
+    [a=>a.time==='low',-6,null],
+    [a=>a.age>=60,-8,null]
+  ],
+  block:a=>has(a,'kidney')?'لا يُنصح به مع أمراض الكلى':(a.bmi<18.5?'مؤشر كتلة جسمك أقل من المعدل الطبيعي':null)
+},
+{
+  id:'if',name:'الصيام المتقطع 16:8',emoji:'⏳',
+  tag:'لا يغيّر قائمة الطعام بل توقيته: نافذة أكل من 8 ساعات',
+  desc:'تأكل خلال نافذة مدتها 8 ساعات (مثل 12 ظهرًا حتى 8 مساءً) وتصوم 16 ساعة تشرب فيها الماء والقهوة والشاي بدون سكر. يبسّط يومك ويقلل عدد الوجبات، لكن جودة الأكل ما زالت تحدد النتيجة.',
+  how:'اختر نافذة أكل تناسب روتينك وتناول فيها وجبتين أو ثلاثًا فقط. ابدأ بصيام 12 ساعة ثم زد تدريجيًا إلى 14 ثم 16 ساعة. اجعل وجباتك متوازنة ولا تعوّض الصيام بالإفراط.',
+  cats:['weight','easy'],
+  rate:{diff:2,speed:3,cost:1,flex:4,sust:4},macros:{p:25,c:45,f:30},
+  pros:['بسيط ولا يتطلب عدّ سعرات','يقلل وقت الطبخ والتكلفة','قد يساعد على ضبط الوزن بتقليل السعرات تلقائيًا','يمكن تعديل النافذة مع المناسبات'],
+  cons:['قد يسبب صداعًا وجوعًا وضعف تركيز في البداية','لا يناسب مرضى السكري على أدوية دون متابعة','قد يؤدي للإفراط في الأكل داخل النافذة','يصعب مع التمرين الصباحي المكثف'],
+  eat:['وجبات متوازنة داخل النافذة (بروتين + خضار + نشويات كاملة)','الماء والشاي والقهوة بدون سكر في فترة الصيام','فواكه وبقوليات وبروتين كافٍ لتفادي الجوع'],
+  limit:['الإفراط في الوجبة الأولى بعد الصيام','الحلويات والمقليات داخل النافذة','المشروبات المحلاة في فترة الصيام','الأكل المتأخر والسهر'],
+  notfor:['مرضى السكري الذين يستخدمون الإنسولين أو أدوية خافضة للسكر دون إشراف','الحوامل والمرضعات والأطفال والمراهقون','من لديه تاريخ مع اضطرابات الأكل','مرضى قرحة المعدة أو التهابها الشديد','من يعاني من نقص الوزن'],
+  menu:[['قبل 12:00','ماء وشاي أو قهوة بدون سكر'],['12:00 — الوجبة الأولى','طبق فول وبيضة مسلوقة مع خبز أسمر وسلطة'],['4:00 — وجبة خفيفة','زبادي سادة مع ثمرة فاكهة وحفنة مكسرات'],['7:30 — الوجبة الأخيرة','دجاج أو سمك مشوي مع خضار وحصة صغيرة أرز بني']],
+  start:['ابدأ بصيام 12 ساعة (من 8 مساءً إلى 8 صباحًا) ثم زد ساعة كل أسبوع','اشرب الماء بكثرة في فترة الصيام وتجنّب السهر','إن شعرت بدوار شديد أو خفقان فاكسر الصيام واستشر طبيبك'],
+  base:35,
+  rules:[
+    [a=>a.fasting==='yes',25,'تتحمّل الصيام لساعات طويلة بسهولة'],
+    [a=>a.fasting==='maybe',6,null],
+    [a=>a.fasting==='no',-40,null],
+    [a=>a.goal==='lose',10,'يساعدك على تقليل السعرات دون تعقيد'],
+    [a=>a.goal==='health',4,null],
+    [a=>a.style==='flexible',8,'لا يتطلب عدّ سعرات ولا قوائم معقدة'],
+    [a=>a.style==='strict',2,null],
+    [a=>has(a,'diabetes'),-25,null],
+    [a=>has(a,'digestive'),-12,null],
+    [a=>a.activity>=4,-6,null],
+    [a=>a.goal==='muscle',-8,null],
+    [a=>a.goal==='gain',-35,null],
+    [a=>a.time==='low',10,'يقلل عدد الوجبات والوقت المطلوب للطبخ'],
+    [a=>a.budget==='low',6,'يوفّر في عدد الوجبات والتكلفة']
+  ],
+  block:a=>a.bmi<18.5?'مؤشر كتلة جسمك أقل من المعدل الطبيعي، ولا يُنصح بالصيام':null
+},
+{
+  id:'highprotein',name:'عالي البروتين',emoji:'🍗',
+  tag:'شبع أطول وحماية للعضلات، للتخسيس أو للتضخيم',
+  desc:'يرفع حصة البروتين إلى نحو 1.6–2.2 جم لكل كيلوجرام من وزنك للرياضيين (وأقل لغير الرياضيين). يزيد الشبع ويساعد على الحفاظ على الكتلة العضلية أثناء خسارة الوزن وعلى بنائها مع تمارين المقاومة.',
+  how:'وزّع البروتين على 3–4 وجبات (25–40 جم لكل وجبة) واختر مصادر قليلة الدسم، وأكمل طبقك بخضار ونشويات كاملة، واشرب ماءً أكثر.',
+  cats:['weight','muscle'],
+  rate:{diff:3,speed:4,cost:4,flex:3,sust:3},macros:{p:35,c:35,f:30},
+  pros:['شبع أطول وجوع أقل','يحفظ العضلات أثناء إنقاص الوزن','مناسب لمن يتمرن بانتظام','مرن في اختيار المصادر'],
+  cons:['أعلى تكلفة غالبًا (لحوم وبيض وألبان)','قد يضغط على الكلى لدى المرضى','قد يسبب اضطرابًا هضميًا إن قلّت الألياف','الإفراط في اللحوم الحمراء والمصنعة غير صحي'],
+  eat:['صدر دجاج وديك رومي','سمك وتونة','بيض','زبادي يوناني وجبن قريش','عدس وحمص وفول','لحوم حمراء قليلة الدسم باعتدال','خضار وحبوب كاملة للإكمال'],
+  limit:['اللحوم المصنعة والنقانق','الاعتماد على المكملات بدل الطعام الحقيقي','قلة الماء','المقليات وصلصات الكريمة'],
+  notfor:['مرضى الكلى','من لديه أمراض كبد متقدمة','من يتجاهل الخضار والألياف'],
+  menu:[['الإفطار','بيضتان مع بياض بيضة إضافي وجبنة قريش وخبز أسمر'],['الغداء','150–200 جم صدر دجاج أو سمك مع أرز وسلطة كبيرة'],['وجبة خفيفة','زبادي يوناني أو علبة تونة مع خيار'],['العشاء','عدس أو لحم قليل الدسم مع خضار مشوية']],
+  start:['قدّر هدفك بالجرامات (وزنك × 1.6 تقريبًا) وقسّمه على وجباتك','استبدل الوجبات الخفيفة السكرية بمصادر بروتين','اشرب ماءً كافيًا ما لم يمنعك الطبيب'],
+  base:40,
+  rules:[
+    [a=>a.goal==='muscle',30,'البروتين هو أساس بناء العضلات التي تستهدفها'],
+    [a=>a.activity>=3,6,'نشاطك البدني يرفع حاجتك من البروتين'],
+    [a=>a.activity>=4,4,null],
+    [a=>a.goal==='lose',10,'يزيد الشبع ويحفظ عضلاتك أثناء إنقاص الوزن'],
+    [a=>a.goal==='gain',10,null],
+    [a=>a.age>=60,5,'يساعد على الحفاظ على الكتلة العضلية مع التقدم في العمر'],
+    [a=>a.budget==='high',4,null],
+    [a=>a.budget==='low',-10,null],
+    [a=>no(a,'vegetarian'),-8,null],
+    [a=>a.time==='low',-2,null],
+    [a=>has(a,'cholesterol'),-3,null]
+  ],
+  block:a=>has(a,'kidney')?'لا يُنصح بالبروتين العالي مع أمراض الكلى':null
+},
+{
+  id:'plant',name:'النظام النباتي',emoji:'🥦',
+  tag:'بقوليات وخضار وحبوب: اقتصادي وغني بالألياف',
+  desc:'يعتمد على الأطعمة النباتية (بقوليات وخضروات وفاكهة وحبوب كاملة ومكسرات) مع إمكانية إدخال البيض والألبان. غني بالألياف ومضادات الأكسدة وقليل الدهون المشبعة.',
+  how:'اجعل البقوليات مصدر البروتين الأساسي (عدس، فول، حمص، فاصوليا)، وأكمل بحبوب كاملة وخضار متنوعة ومكسرات وبذور. انتبه لمصادر فيتامين B12 والحديد والكالسيوم وأوميجا-3.',
+  cats:['plant','heart','weight'],
+  rate:{diff:3,speed:3,cost:1,flex:3,sust:4},macros:{p:18,c:57,f:25},
+  pros:['اقتصادي جدًا (فول وعدس وحمص)','غني بالألياف ويدعم القلب والهضم','يخفض الكوليسترول عادة','يشبع بسعرات أقل'],
+  cons:['خطر نقص فيتامين B12 والحديد إن كان نباتيًا صارمًا','قد يسبب انتفاخًا في البداية','بناء العضلات أصعب قليلًا ويحتاج تخطيطًا','يحتاج تنويعًا حتى لا تتكرر الوجبات'],
+  eat:['فول وعدس وحمص وفاصوليا','خضروات وفواكه','أرز بني وشوفان وبرغل','مكسرات وبذور وطحينة','بيض وألبان (إن كنت نباتيًا مرنًا)','توفو وبدائل نباتية مدعّمة'],
+  limit:['الأطعمة النباتية فائقة التصنيع','المقليات (مثل الفلافل المقلية بكثرة)','الحلويات والمشروبات المحلاة','الاعتماد على النشويات البيضاء فقط'],
+  notfor:['من لا يستطيع تدبير مصدر B12 (مكمل أو أطعمة مدعّمة)','الأطفال والحوامل دون متابعة تغذوية'],
+  menu:[['الإفطار','فول مدمس بالليمون وزيت الزيتون مع خبز أسمر وطماطم'],['الغداء','كشري صحي: عدس وأرز بني وصلصة طماطم خفيفة مع سلطة'],['وجبة خفيفة','حمص مع جزر وخيار أو ثمرة فاكهة'],['العشاء','شوربة عدس مع سلطة وبطاطا حلوة مشوية']],
+  start:['ابدأ بيومين نباتيين أسبوعيًا ثم زدهما تدريجيًا','اجعل في كل وجبة مصدر بروتين نباتي','إن حذفت المنتجات الحيوانية كلها فاسأل طبيبك عن فيتامين B12 والحديد'],
+  base:38,
+  rules:[
+    [a=>no(a,'vegetarian'),35,'تتبع نمطًا نباتيًا وهذا النظام مبني عليه'],
+    [a=>a.goal==='health',10,'غني بالألياف ومضادات الأكسدة لصحة عامة أفضل'],
+    [a=>a.goal==='lose',6,null],
+    [a=>has(a,'cholesterol'),14,'غني بالألياف ويدعم خفض الكوليسترول'],
+    [a=>has(a,'pressure'),8,null],
+    [a=>has(a,'diabetes'),6,null],
+    [a=>a.budget==='low',10,'البقوليات من أرخص مصادر البروتين'],
+    [a=>a.carbs==='high',4,null],
+    [a=>a.goal==='muscle',-8,null],
+    [a=>a.goal==='gain',-10,null],
+    [a=>a.time==='low',-6,null],
+    [a=>has(a,'digestive'),-3,null]
+  ],
+  block:()=>null
+},
+{
+  id:'lowgi',name:'منخفض المؤشر الجلايسيمي',emoji:'🌾',
+  tag:'نشويات تُمتص ببطء لسكر دم ثابت وطاقة مستقرة',
+  desc:'لا يمنع النشويات، بل يختار منها ما يرفع سكر الدم ببطء (بقوليات، شوفان، حبوب كاملة، خضروات) ويقلل السكريات والدقيق الأبيض. شائع لمرضى السكري ومقدماته وتكيّس المبايض.',
+  how:'استبدل الخبز والأرز الأبيض بالأسمر والبرغل والشوفان والبقوليات، وكُل الفاكهة كاملة بدل العصير، واجمع النشويات دائمًا مع بروتين وألياف ودهون صحية لإبطاء الامتصاص، وانتبه للحصة.',
+  cats:['diabetes','weight','easy'],
+  rate:{diff:3,speed:3,cost:2,flex:4,sust:4},macros:{p:22,c:45,f:33},
+  pros:['يساعد على ثبات سكر الدم والطاقة','لا يمنع مجموعة غذائية كاملة','يفيد القلب وتكيّس المبايض','مرن وطبيعي ومناسب للعائلة'],
+  cons:['المؤشر وحده لا يكفي: الكمية مهمة أيضًا','بعض الأطعمة المفيدة مؤشرها مرتفع ويحتاج فهمًا','يتطلب قراءة الملصقات والتعلّم'],
+  eat:['شوفان وبرغل وشعير','عدس وفول وحمص','خضار غير نشوية','تفاح وكمثرى وتوت وبرتقال','بطاطا حلوة بحصة محسوبة','أرز بسمتي أو بني بحصة صغيرة','زبادي سادة ومكسرات'],
+  limit:['العصائر والمشروبات المحلاة','الخبز الأبيض والمكرونة البيضاء','الأرز الأبيض بكميات كبيرة','الحلويات والمخبوزات المحلاة','رقائق الإفطار المحلاة'],
+  notfor:['لا توجد موانع كبيرة، لكن مرضى السكري يحتاجون تنسيق الخطة مع الطبيب'],
+  menu:[['الإفطار','شوفان بالقرفة مع مكسرات وتفاحة'],['الغداء','عدس أو دجاج مع سلطة كبيرة وحصة صغيرة برغل أو أرز بني'],['وجبة خفيفة','زبادي سادة مع بذور الشيا أو جبنة قريش مع خيار'],['العشاء','سمك مشوي مع خضار وفاصوليا خضراء']],
+  start:['غيّر نوع النشويات قبل أن تقلل كميتها: أسمر بدل أبيض','لا تأكل النشويات منفردة، أضف إليها بروتينًا أو سلطة','استبدل العصير بالفاكهة الكاملة'],
+  base:38,
+  rules:[
+    [a=>has(a,'diabetes'),42,'مناسب جدًا لضبط سكر الدم الذي ذكرته'],
+    [a=>has(a,'pcos'),14,'يساعد على تحسين مقاومة الإنسولين المرتبطة بتكيّس المبايض'],
+    [a=>a.goal==='health',10,'يمنحك طاقة أكثر ثباتًا خلال اليوم'],
+    [a=>a.goal==='lose',6,null],
+    [a=>has(a,'cholesterol'),6,null],
+    [a=>a.style==='moderate',6,null],
+    [a=>a.carbs==='high',6,'يتيح لك الاحتفاظ بالنشويات مع اختيار أنواع أفضل'],
+    [a=>a.activity<=2,4,null],
+    [a=>a.goal==='muscle',-4,null],
+    [a=>a.goal==='gain',-4,null]
+  ],
+  block:()=>null
+},
+{
+  id:'leanbulk',name:'زيادة الوزن وبناء العضلات',emoji:'💪',
+  tag:'فائض سعرات معتدل مع بروتين كافٍ وتمارين مقاومة',
+  desc:'لمن يريد زيادة الوزن بصحة أو بناء العضلات: فائض سعرات صغير نسبيًا (10–15% فوق احتياجك) مع بروتين كافٍ وتمارين مقاومة، لتقليل تراكم الدهون الزائدة.',
+  how:'ارفع سعراتك بنحو 250–400 سعرة فوق احتياجك، وتناول 4–5 وجبات متقاربة، واجعل البروتين 1.6–2 جم لكل كيلو من وزنك، وأضف نشويات كاملة ودهونًا صحية، وتمرّن بالأثقال 3–4 مرات أسبوعيًا، وراقب وزنك أسبوعيًا.',
+  cats:['muscle'],
+  rate:{diff:3,speed:3,cost:4,flex:3,sust:3},macros:{p:25,c:50,f:25},
+  pros:['فائض صغير يقلل تراكم الدهون','يمكن تحقيقه بأطعمة عادية ومألوفة','يدعم الأداء والتعافي'],
+  cons:['قد يصعب على قليلي الشهية الأكل بكثرة','يتطلب التمرين لتتحول السعرات إلى عضلات','أعلى تكلفة','قد يرفع الدهون إن زاد الفائض'],
+  eat:['أرز ومكرونة قمح كامل وبطاطس وشوفان','دجاج ولحوم وسمك وبيض','حليب وزبادي','زبدة فول سوداني ومكسرات وزيت زيتون','تمر وموز وفواكه مجففة','بقوليات'],
+  limit:['الوجبات السريعة كمصدر رئيسي للسعرات','المشروبات الغازية','الكحول','تفويت الوجبات'],
+  notfor:['من لديه سمنة (مؤشر كتلة الجسم 30 فأكثر)','من لديه سكري أو ضغط غير منضبط دون متابعة','مرضى الكلى (البروتين العالي)'],
+  menu:[['الإفطار','شوفان بالحليب مع موزة وملعقة زبدة فول سوداني وبيضتان'],['الغداء','أرز مع صدر دجاج أو لحم وخضار وملعقة زيت زيتون'],['وجبة خفيفة','ساندويتش تونة بخبز أسمر أو زبادي مع تمر ومكسرات'],['العشاء','مكرونة قمح كامل بلحم مفروم وخضار، وكوب حليب قبل النوم']],
+  start:['أضف 250–300 سعرة فقط فوق احتياجك في أول أسبوعين','أضف وجبة خفيفة كثيفة السعرات بدل تكبير حجم الوجبات','سجّل وزنك أسبوعيًا؛ الزيادة المثالية 0.25–0.5 كجم أسبوعيًا'],
+  base:20,
+  rules:[
+    [a=>a.goal==='muscle',45,'يوفّر الفائض الصحي المطلوب لبناء العضلات'],
+    [a=>a.goal==='gain',45,'يحقق زيادة وزن صحية بفائض سعرات معتدل'],
+    [a=>a.goal==='maintain',-30,null],
+    [a=>a.goal==='health',-30,null],
+    [a=>a.activity>=3,8,'نشاطك البدني يساعد على تحويل الفائض إلى عضلات'],
+    [a=>a.carbs==='high',10,'يتيح لك النشويات التي تحبها بكميات أكبر'],
+    [a=>a.budget==='low',-6,null],
+    [a=>has(a,'diabetes'),-15,null],
+    [a=>has(a,'pressure'),-6,null],
+    [a=>has(a,'cholesterol'),-6,null],
+    [a=>no(a,'vegetarian'),-4,null],
+    [a=>a.time==='low',-6,null]
+  ],
+  block:a=>a.goal==='lose'?'هدفك إنقاص الوزن بينما يعتمد هذا النظام على فائض سعرات':(a.bmi>=30?'مؤشر كتلة جسمك مرتفع، فلا يناسبك فائض السعرات':null)
+}
+];
+const DIET=id=>DIETS.find(d=>d.id===id);
+
+/* ---------- الأسئلة ---------- */
+const FIELDS=[
+  {k:'age',l:'العمر',u:'سنة',min:10,max:100,ph:'30'},
+  {k:'height',l:'الطول',u:'سم',min:100,max:230,ph:'170'},
+  {k:'weight',l:'الوزن',u:'كجم',min:25,max:300,ph:'70'}
+];
+const STEPS=[
+  {id:'about',type:'about',title:'لنتعرّف عليك',sub:'نستخدم هذه الأرقام لتقدير احتياجك من السعرات. تبقى كلها على جهازك ولا تُرسل لأي جهة.'},
+  {id:'goal',type:'single',title:'ما هدفك الرئيسي؟',options:[
+    {v:'lose',i:'⚖️',t:'إنقاص الوزن',d:'التخلص من الدهون الزائدة تدريجيًا'},
+    {v:'muscle',i:'💪',t:'بناء العضلات',d:'زيادة الكتلة العضلية مع التمرين'},
+    {v:'gain',i:'📈',t:'زيادة الوزن بشكل صحي',d:'لمن وزنه أقل مما يريد'},
+    {v:'maintain',i:'🧘',t:'الحفاظ على وزني',d:'تثبيت الوزن مع عادات أفضل'},
+    {v:'health',i:'❤️',t:'تحسين صحتي العامة',d:'طاقة أفضل ومؤشرات صحية أفضل'}]},
+  {id:'activity',type:'single',title:'كم أنت نشيط في أسبوعك؟',options:[
+    {v:'1',i:'🛋️',t:'قليل الحركة',d:'عمل مكتبي ولا تمرين تقريبًا'},
+    {v:'2',i:'🚶',t:'نشاط خفيف',d:'مشي أو تمرين 1–3 أيام أسبوعيًا'},
+    {v:'3',i:'🏃',t:'نشاط متوسط',d:'تمرين 3–5 أيام أسبوعيًا'},
+    {v:'4',i:'🏋️',t:'نشاط عالٍ',d:'تمرين 6–7 أيام أسبوعيًا'},
+    {v:'5',i:'🔥',t:'نشاط شديد',d:'عمل بدني شاق أو تدريب مكثف يوميًا'}]},
+  {id:'conditions',type:'multi',exclusive:'none',title:'هل لديك حالة صحية من هذه الحالات؟',sub:'اختر كل ما ينطبق عليك. نستخدمها لاستبعاد ما لا يناسبك ولتنبيهك لما يلزم.',options:[
+    {v:'none',i:'✅',t:'لا شيء مما يلي'},
+    {v:'diabetes',i:'🩸',t:'السكري أو مقدماته'},
+    {v:'pressure',i:'🫀',t:'ارتفاع ضغط الدم'},
+    {v:'cholesterol',i:'🧈',t:'ارتفاع الكوليسترول أو أمراض القلب'},
+    {v:'kidney',i:'🫘',t:'أمراض الكلى'},
+    {v:'digestive',i:'🫃',t:'مشاكل هضمية',d:'قولون عصبي، التهاب المعدة، ارتجاع'},
+    {v:'thyroid',i:'🦋',t:'اضطراب الغدة الدرقية'},
+    {v:'pcos',i:'🌸',t:'تكيّس المبايض',only:'female'},
+    {v:'pregnant',i:'🤰',t:'حمل أو رضاعة',only:'female'},
+    {v:'ed',i:'🤍',t:'تاريخ سابق أو حالي مع اضطرابات الأكل'}]},
+  {id:'restrictions',type:'multi',exclusive:'none',title:'هل لديك قيود أو حساسية غذائية؟',options:[
+    {v:'none',i:'✅',t:'لا، آكل كل شيء'},
+    {v:'vegetarian',i:'🥦',t:'نباتي',d:'بدون لحوم وأسماك'},
+    {v:'dairy',i:'🥛',t:'لا أتناول الألبان',d:'حساسية أو عدم تحمّل اللاكتوز'},
+    {v:'gluten',i:'🌾',t:'حساسية الجلوتين',d:'القمح والشعير'},
+    {v:'fish',i:'🐟',t:'لا آكل الأسماك والمأكولات البحرية'},
+    {v:'nuts',i:'🥜',t:'حساسية المكسرات'}]},
+  {id:'carbs',type:'single',title:'ما علاقتك بالنشويات (الخبز والأرز والمكرونة)؟',options:[
+    {v:'high',i:'🍞',t:'لا أستطيع الاستغناء عنها',d:'هي أساس وجباتي'},
+    {v:'mid',i:'🍚',t:'أستطيع تقليلها',d:'بدون مشكلة كبيرة'},
+    {v:'low',i:'🥩',t:'أستطيع الابتعاد عنها بسهولة',d:'إن كان ذلك مفيدًا لي'}]},
+  {id:'fasting',type:'single',title:'كيف يناسبك توقيت الأكل؟',options:[
+    {v:'yes',i:'⏳',t:'أتحمّل الصيام 14–16 ساعة بسهولة',d:'مثل تخطّي الإفطار'},
+    {v:'maybe',i:'🕒',t:'ربما، أحتاج لتجربة ذلك'},
+    {v:'no',i:'🍳',t:'أحتاج وجبات منتظمة ومتقاربة'}]},
+  {id:'style',type:'single',title:'أي أسلوب يناسب شخصيتك؟',options:[
+    {v:'strict',i:'🎯',t:'قواعد واضحة وصارمة',d:'ونتائج أسرع'},
+    {v:'moderate',i:'⚖️',t:'توازن بين الالتزام والمرونة'},
+    {v:'flexible',i:'🌿',t:'مرونة كاملة',d:'بدون عدّ سعرات أو حرمان'}]},
+  {id:'practical',type:'practical',title:'آخر سؤال: وقتك وميزانيتك',groups:[
+    {id:'time',t:'كم وقتًا تقضيه في الطبخ؟',options:[
+      {v:'low',i:'⚡',t:'قليل جدًا',d:'أحتاج وجبات سريعة'},
+      {v:'mid',i:'🍳',t:'متوسط',d:'أطبخ أحيانًا'},
+      {v:'high',i:'👩‍🍳',t:'كثير',d:'أحب الطبخ'}]},
+    {id:'budget',t:'ما ميزانيتك للطعام؟',options:[
+      {v:'low',i:'💰',t:'محدودة'},
+      {v:'mid',i:'💵',t:'متوسطة'},
+      {v:'high',i:'💎',t:'مفتوحة'}]}]}
+];
+
+/* ---------- الحالة ---------- */
+const emptyA=()=>({gender:null,age:'',height:'',weight:'',goal:null,activity:null,conditions:[],restrictions:[],carbs:null,fasting:null,style:null,time:null,budget:null});
+const S={step:0,a:emptyA(),result:null,filter:'all',q:'',cmp:[]};
+
+/* ---------- التحليل ---------- */
+const bmiLabel=b=>b<18.5?'أقل من المعدل':b<25?'ضمن المعدل الطبيعي':b<30?'زيادة في الوزن':'سمنة';
+
+function analyze(raw){
+  const a=JSON.parse(JSON.stringify(raw));
+  a.age=+a.age;a.height=+a.height;a.weight=+a.weight;a.activity=+a.activity;
+  if(a.gender!=='female')a.conditions=a.conditions.filter(c=>c!=='pregnant'&&c!=='pcos');
+  a.bmi=a.weight/Math.pow(a.height/100,2);
+  const R={a,bmi:a.bmi,bmiLabel:bmiLabel(a.bmi),mode:'normal',warnings:[]};
+  if(has(a,'ed')){R.mode='ed';return R;}
+  if(a.age<18||has(a,'pregnant')){
+    R.mode='doctor';
+    R.why=[];
+    if(a.age<18)R.why.push('في سن النمو تختلف الاحتياجات الغذائية كثيرًا، ولا يُنصح باتباع أنظمة للإنقاص أو الحرمان دون إشراف طبيب أو أخصائي تغذية.');
+    if(has(a,'pregnant'))R.why.push('الحمل والرضاعة يحتاجان سعرات وعناصر إضافية (حديد، حمض الفوليك، كالسيوم، أوميجا-3)، ولا تناسبهما أنظمة الإنقاص أو الصيام أو الكيتو.');
+    return R;
+  }
+  const startGoal=a.goal;
+  if(a.bmi<18.5&&a.goal==='lose'){
+    a.goal='gain';
+    R.warnings.push(['warn',`مؤشر كتلة جسمك (${a.bmi.toFixed(1)}) أقل من المعدل الطبيعي، لذلك لا ننصح بإنقاص الوزن وعدّلنا هدفك إلى زيادة الوزن بشكل صحي. يُفضّل أن تسأل طبيبك عن سبب انخفاض وزنك.`]);
+  }else if(a.bmi<18.5){
+    R.warnings.push(['warn','مؤشر كتلة جسمك أقل من المعدل الطبيعي؛ استشر طبيبك أو أخصائي تغذية للتأكد من كفاية غذائك.']);
+  }else if(startGoal==='lose'&&a.bmi<23){
+    R.warnings.push(['info','مؤشر كتلة جسمك ضمن المعدل الطبيعي؛ تأكد أن إنقاص الوزن ضروري لك فعلًا، وفكّر في تحسين جودة الأكل والنشاط بدل التركيز على الميزان.']);
+  }
+  /* السعرات */
+  const bmr=10*a.weight+6.25*a.height-5*a.age+(a.gender==='male'?5:-161);
+  const tdee=bmr*[1.2,1.375,1.55,1.725,1.9][a.activity-1];
+  let target=tdee;
+  if(a.goal==='lose'){const floor=a.gender==='male'?1500:1200;target=Math.max(tdee*0.8,Math.min(floor,tdee*0.9));}
+  else if(a.goal==='muscle')target=tdee*1.10;
+  else if(a.goal==='gain')target=tdee*1.15;
+  R.cal=Math.round(target/50)*50;
+  R.pace=a.goal==='lose'?'0.25 – 0.75 كجم أسبوعيًا':(a.goal==='muscle'||a.goal==='gain')?'0.25 – 0.5 كجم أسبوعيًا':'ثبات الوزن وتحسين جودة الأكل';
+  R.water=has(a,'kidney')?null:Math.min(3.5,Math.max(1.5,Math.round(a.weight*0.033*10)/10));
+  /* الترتيب */
+  R.ranked=[];R.blocked=[];
+  DIETS.forEach(d=>{
+    const why=d.block(a);
+    if(why){R.blocked.push({d,why});return;}
+    let s=d.base;const rs=[];
+    d.rules.forEach(([f,p,t])=>{if(f(a)){s+=p;if(p>0&&t)rs.push([p,t]);}});
+    s=Math.max(30,Math.min(98,Math.round(s)));
+    rs.sort((x,y)=>y[0]-x[0]);
+    R.ranked.push({d,score:s,reasons:rs.map(r=>r[1]).slice(0,4)});
+  });
+  R.ranked.sort((x,y)=>y.score-x.score);
+  const top=R.ranked[0].d,m=top.macros;
+  R.g={p:Math.round(R.cal*m.p/400),c:Math.round(R.cal*m.c/400),f:Math.round(R.cal*m.f/900)};
+  R.warnings.push(...buildWarnings(a,top));
+  return R;
+}
+
+function buildWarnings(a,top){
+  const w=[];
+  if(has(a,'diabetes'))w.push(['warn','السكري: لا تغيّر نظامك الغذائي أو توقيت وجباتك قبل مراجعة طبيبك، فقد تحتاج أدويتك (خصوصًا الإنسولين) إلى تعديل لتجنّب هبوط السكر.']);
+  if(has(a,'pressure'))w.push(['warn','ضغط الدم: مع أدوية الضغط قد تلزم مراجعة الجرعة عند نزول الوزن أو تقليل الملح، فتابع قياساتك مع طبيبك.']);
+  if(has(a,'kidney'))w.push(['danger','أمراض الكلى: يجب أن يضع الطبيب أو أخصائي التغذية خطتك لضبط البروتين والبوتاسيوم والفوسفور والسوائل. اعتبر هذه النتيجة معلومة عامة فقط.']);
+  if(has(a,'cholesterol'))w.push(['info','القلب والكوليسترول: تابع تحاليل الدهون دوريًا للتأكد من استجابتك للنظام.']);
+  if(has(a,'digestive'))w.push(['info','المشاكل الهضمية: أدخل الألياف والبقوليات تدريجيًا لتقليل الانتفاخ، وتجنّب الأطعمة التي تثير أعراضك.']);
+  if(has(a,'thyroid'))w.push(['info','الغدة الدرقية: حافظ على انتظام جرعة العلاج كما وصفها الطبيب، وتابع تحاليلك عند أي تغيّر كبير في الوزن أو النظام.']);
+  if(a.age>=60)w.push(['info','بعد الستين: احرص على كفاية البروتين والكالسيوم وفيتامين د، وتجنّب الخسارة السريعة للوزن حتى لا تفقد كتلتك العضلية.']);
+  if(['keto','if'].includes(top.id))w.push(['warn','هذا النظام صارم نسبيًا: توقف واستشر طبيبك إن ظهر دوار شديد أو خفقان أو إغماء أو ضعف غير معتاد.']);
+  if(a.goal==='lose'&&a.bmi>=35)w.push(['info','مؤشر كتلة جسمك مرتفع؛ الأفضل أن تتابع مع طبيب أو أخصائي تغذية لخطة آمنة ومتابعة منتظمة.']);
+  return w;
+}
+
+function swaps(a){
+  const s=[];
+  if(no(a,'vegetarian'))s.push('نباتي: استبدل اللحوم والأسماك بالعدس والفول والحمص والبيض والجبن والتوفو.');
+  if(no(a,'dairy'))s.push('بدون ألبان: استبدل الحليب والزبادي ببدائل نباتية مدعّمة بالكالسيوم (صويا، شوفان، لوز) وتأكد من مصدر آخر للكالسيوم.');
+  if(no(a,'gluten'))s.push('بدون جلوتين: استبدل الخبز والمكرونة والبرغل بالأرز والبطاطس والكينوا والذرة، وتأكد أن المنتجات خالية من القمح والشعير والجاودار.');
+  if(no(a,'fish'))s.push('بدون أسماك: استبدل السمك بالدجاج أو البيض أو البقوليات، وخذ أوميجا-3 من الجوز وبذور الكتان.');
+  if(no(a,'nuts'))s.push('حساسية المكسرات: تجنّب المكسرات وزبدتها تمامًا، واستبدلها بالزيتون أو الأفوكادو أو بذور لا تسبب لك حساسية.');
+  return s;
+}
+
+/* ---------- التنقل ---------- */
+const VIEWS=['home','quiz','result','explore','faq'];
+const TITLES={home:'ميزان — اعرف النظام الغذائي الذي يناسبك',quiz:'الاختبار — ميزان',result:'نتيجتك — ميزان',explore:'الأنظمة الغذائية — ميزان',faq:'أسئلة شائعة — ميزان'};
+function go(v,opt={}){
+  if(!VIEWS.includes(v))v='home';
+  if(v==='result'&&!S.result)v='quiz';
+  VIEWS.forEach(n=>{$('#view-'+n).hidden=n!==v;});
+  $$('.nav a').forEach(l=>{if(l.dataset.v===v)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');});
+  if(v==='quiz')renderQuiz();
+  if(v==='result')renderResult();
+  if(v==='explore')renderExplore();
+  if(v==='home')renderHome();
+  syncCmp();
+  document.title=TITLES[v];
+  if(!opt.noHash&&location.hash!=='#'+v){try{history.pushState(null,'','#'+v)}catch(e){location.hash=v}}
+  window.scrollTo(0,0);
+  const h=$('#view-'+v+' h1, #view-'+v+' h2');
+  if(h&&opt.focus!==false){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+}
+
+function renderHome(){
+  $('#resume').hidden=!S.result||S.result.mode!=='normal';
+  const box=$('#homeChips');
+  if(!box.dataset.ready){
+    box.innerHTML=DIETS.map(d=>`<button type="button" class="chip" data-act="open" data-id="${d.id}">${d.emoji} ${d.name}</button>`).join('');
+    box.dataset.ready=1;
+  }
+}
+
+/* ---------- الاختبار ---------- */
+const SLICES=['#3b8f5c','#e2a93b','#d65a45','#7c9a3a','#5b8fbf','#c0793a','#8a6bbf','#d4a017','#2b7448'];
+function plateBg(n,total){
+  const deg=360/total,g=1.2,parts=[];
+  for(let i=0;i<total;i++){
+    const s=i*deg,e=(i+1)*deg,c=i<n?SLICES[i%SLICES.length]:'var(--soft)';
+    parts.push(`var(--surface) ${s}deg ${s+g}deg`,`${c} ${s+g}deg ${e-g}deg`,`var(--surface) ${e-g}deg ${e}deg`);
+  }
+  return `conic-gradient(${parts.join(',')})`;
+}
+function optHTML(name,o,type){
+  return `<label class="opt"><input type="${type}" name="${name}" value="${o.v}"><span class="ico" aria-hidden="true">${o.i}</span><span><b>${o.t}</b>${o.d?`<small>${o.d}</small>`:''}</span></label>`;
+}
+function renderQuiz(bump){
+  const st=STEPS[S.step],total=STEPS.length;
+  $('#qCount').textContent=`السؤال ${S.step+1} من ${total}`;
+  const pp=$('#plateProg');
+  pp.style.background=plateBg(S.step,total);
+  pp.setAttribute('aria-valuenow',S.step+1);
+  $('#plateTxt').textContent=`${S.step+1}/${total}`;
+  $('#plateCap').textContent=S.step===0?'طبقك يمتلئ مع كل إجابة.':(S.step===total-1?'اقتربت من النهاية، طبقك شبه ممتلئ.':'أحسنت، تابع. طبقك يمتلئ.');
+  if(bump){pp.classList.remove('bump');void pp.offsetWidth;pp.classList.add('bump');}
+  let h=`<h2 id="qTitle" tabindex="-1">${st.title}</h2>`;
+  if(st.sub)h+=`<p class="sub">${st.sub}</p>`;
+  if(st.type==='about'){
+    h+=`<p class="group-t" id="gLbl">الجنس</p><div class="opts" role="radiogroup" aria-labelledby="gLbl">${optHTML('gender',{v:'male',i:'👨',t:'ذكر'},'radio')}${optHTML('gender',{v:'female',i:'👩',t:'أنثى'},'radio')}</div>`;
+    h+=`<div class="fields">${FIELDS.map(f=>`<div class="field"><label for="f-${f.k}">${f.l}</label><div class="in"><input id="f-${f.k}" name="${f.k}" type="number" inputmode="decimal" dir="ltr" min="${f.min}" max="${f.max}" step="${f.k==='weight'?'0.1':'1'}" placeholder="${f.ph}" autocomplete="off" value="${S.a[f.k]}"><span>${f.u}</span></div><p class="hint" id="h-${f.k}" aria-live="polite"></p></div>`).join('')}</div>`;
+  }else if(st.type==='single'){
+    h+=`<div class="opts" role="radiogroup" aria-labelledby="qTitle">${st.options.map(o=>optHTML(st.id,o,'radio')).join('')}</div>`;
+  }else if(st.type==='multi'){
+    const list=st.options.filter(o=>!o.only||S.a.gender===o.only);
+    h+=`<div class="opts multi" role="group" aria-labelledby="qTitle">${list.map(o=>optHTML(st.id,o,'checkbox')).join('')}</div>`;
+  }else if(st.type==='practical'){
+    st.groups.forEach(g=>{h+=`<p class="group-t" id="g-${g.id}">${g.t}</p><div class="opts" role="radiogroup" aria-labelledby="g-${g.id}">${g.options.map(o=>optHTML(g.id,o,'radio')).join('')}</div>`;});
+  }
+  $('#qBody').innerHTML=h;
+  syncOpts();
+  FIELDS.forEach(f=>fieldHint(f));
+  $('#qNext').textContent=S.step===total-1?'اعرض نتيجتي':'التالي';
+  updateNext();
+  const t=$('#qTitle');if(t&&bump)t.focus({preventScroll:true});
+}
+function syncOpts(){
+  $$('#qBody .opt').forEach(l=>{
+    const i=$('input',l),n=i.name,v=i.value;
+    const on=i.type==='radio'?String(S.a[n])===v:(Array.isArray(S.a[n])&&S.a[n].includes(v));
+    i.checked=on;l.classList.toggle('on',on);
+  });
+}
+function fieldHint(f){
+  const el=$('#h-'+f.k);if(!el)return;
+  const raw=S.a[f.k];if(raw===''){el.textContent='';return;}
+  const v=parseFloat(raw);
+  el.textContent=(isNaN(v)||v<f.min||v>f.max)?`أدخل قيمة بين ${f.min} و${f.max}`:'';
+}
+function valid(i=S.step){
+  const st=STEPS[i],a=S.a;
+  if(st.type==='about')return !!a.gender&&FIELDS.every(f=>{const v=parseFloat(a[f.k]);return v>=f.min&&v<=f.max;});
+  if(st.type==='single')return !!a[st.id];
+  if(st.type==='multi')return a[st.id].length>0;
+  if(st.type==='practical')return !!a.time&&!!a.budget;
+  return false;
+}
+function updateNext(){$('#qNext').disabled=!valid();}
+function onQuizChange(e){
+  const t=e.target;if(!t.name)return;
+  const st=STEPS[S.step];
+  if(t.type==='radio'){
+    S.a[t.name]=t.value;
+    if(t.name==='gender'&&S.a.gender!=='female')S.a.conditions=S.a.conditions.filter(c=>c!=='pregnant'&&c!=='pcos');
+  }else if(t.type==='checkbox'){
+    const arr=S.a[t.name];
+    if(t.checked){
+      if(t.value===st.exclusive)S.a[t.name]=[t.value];
+      else S.a[t.name]=arr.filter(x=>x!==st.exclusive).concat(t.value);
+    }else S.a[t.name]=arr.filter(x=>x!==t.value);
+  }else if(t.type==='number'){
+    S.a[t.name]=t.value;
+    fieldHint(FIELDS.find(f=>f.k===t.name));
+  }
+  syncOpts();updateNext();
+}
+function next(){
+  if(!valid())return;
+  if(S.step<STEPS.length-1){S.step++;renderQuiz(true);window.scrollTo(0,0);}
+  else finish();
+}
+function back(){
+  if(S.step>0){S.step--;renderQuiz(true);window.scrollTo(0,0);}
+  else go('home');
+}
+function finish(){
+  S.result=analyze(S.a);
+  if(S.result.mode==='normal')store.set(KEY,JSON.stringify(S.a));else store.del(KEY);
+  navUpdate();
+  go('result');
+}
+function startQuiz(){S.a=emptyA();S.step=0;S.result=null;navUpdate();go('quiz');}
+function navUpdate(){$('#navResult').hidden=!S.result;}
+
+/* ---------- النتيجة ---------- */
+function msgCard(inner){return `<div class="wrap"><div class="msg-card">${inner}</div></div>`;}
+function renderResult(){
+  const R=S.result,el=$('#view-result');
+  if(!R){go('quiz');return;}
+  if(R.mode==='ed'){
+    el.innerHTML=msgCard(`<h1 tabindex="-1">شكرًا لصراحتك، وهذا قرار مسؤول منك</h1>
+      <p>لأنك ذكرت أن لديك تاريخًا مع اضطرابات الأكل، لن نعرض هنا ترشيحًا لنظام غذائي ولا أرقام سعرات. الأنظمة التي تقيّد الطعام أو تعدّ السعرات قد تضر في هذه الحالة.</p>
+      <p>الأفضل أن يوضع أي تغيير في طعامك مع فريق متخصص: طبيب، ومعالج نفسي، وأخصائي تغذية يعمل في اضطرابات الأكل.</p>
+      <h2 class="h3">ما الذي يمكنك فعله الآن؟</h2>
+      <ul class="why">${li(['تحدّث مع طبيب أو معالج نفسي متخصص في اضطرابات الأكل.','أخبر شخصًا تثق به ليكون بجانبك.','إن كنت تمر بضيق شديد الآن أو راودتك أفكار لإيذاء نفسك، فاطلب مساعدة عاجلة من الطوارئ في بلدك أو من شخص قريب منك فورًا.'])}</ul>
+      <div class="actions"><button class="btn green" type="button" data-act="go" data-v="home">العودة للرئيسية</button></div>`);
+    return;
+  }
+  if(R.mode==='doctor'){
+    el.innerHTML=msgCard(`<h1 tabindex="-1">الأفضل أن تضع خطتك مع مختص</h1>
+      ${R.why.map(x=>`<div class="alert warn">${x}</div>`).join('')}
+      <p>لهذا لا نعرض هنا ترشيحًا لنظام ولا أرقام سعرات. ما يصلح للجميع هو مبادئ الطبق الصحي:</p>
+      <ul class="why">${li(['نصف الطبق خضروات وفاكهة، وربعه بروتين، وربعه حبوب كاملة.','وجبات منتظمة وماء كافٍ بدل المشروبات المحلاة.','تقليل المقليات والحلويات والأطعمة الجاهزة.','نوم كافٍ ونشاط بدني يومي.'])}</ul>
+      <div class="actions"><button class="btn green" type="button" data-act="open" data-id="balanced">تفاصيل الطبق الصحي</button><button class="btn ghost" type="button" data-act="go" data-v="home">العودة للرئيسية</button></div>`);
+    return;
+  }
+  const top=R.ranked[0],d=top.d,m=d.macros,a=R.a,g=R.g;
+  const alts=R.ranked.slice(1,3),sw=swaps(a);
+  const why=top.reasons.length?top.reasons:['يتوافق مع أغلب إجاباتك وظروفك'];
+  el.innerHTML=`<div class="wrap res">
+  <section class="res-top">
+    <div>
+      <p class="lbl">نظامك الأنسب</p>
+      <h1 tabindex="-1"><span class="em" aria-hidden="true">${d.emoji}</span> ${d.name}</h1>
+      <p class="tagline">${d.tag}</p>
+      <p>${d.desc}</p>
+      <h2 class="h3">لماذا يناسبك؟</h2>
+      <ul class="why">${li(why)}</ul>
+    </div>
+    <div class="ring" style="--v:${top.score}" role="img" aria-label="نسبة التوافق ${top.score}%"><b>${top.score}%</b><span>توافق</span></div>
+  </section>
+
+  ${R.warnings.length?`<section class="sec" aria-label="تنبيهات">${R.warnings.map(([t,msg])=>`<div class="alert ${t}">${msg}</div>`).join('')}</section>`:''}
+
+  <section class="sec plan">
+    <h2>أرقامك التقديرية</h2>
+    <div class="plan-grid">
+      <div class="donut" style="background:conic-gradient(var(--prot) 0 ${m.p}%,var(--carb) ${m.p}% ${m.p+m.c}%,var(--fat) ${m.p+m.c}% 100%)" role="img" aria-label="توزيع السعرات: بروتين ${m.p}% كربوهيدرات ${m.c}% دهون ${m.f}%"><div><b>${N(R.cal)}</b><span>سعرة يوميًا</span></div></div>
+      <ul class="macros">
+        <li><i style="background:var(--prot)"></i><b>بروتين</b><span>${g.p} جم</span><small>${m.p}% من السعرات</small></li>
+        <li><i style="background:var(--carb)"></i><b>كربوهيدرات</b><span>${g.c} جم</span><small>${m.c}% من السعرات</small></li>
+        <li><i style="background:var(--fat)"></i><b>دهون</b><span>${g.f} جم</span><small>${m.f}% من السعرات</small></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>مؤشر كتلة الجسم</dt><dd>${R.bmi.toFixed(1)} (${R.bmiLabel})</dd></div>
+        <div><dt>الوتيرة الواقعية</dt><dd>${R.pace}</dd></div>
+        ${R.water?`<div><dt>الماء (تقدير عام)</dt><dd>حوالي ${R.water} لتر يوميًا</dd></div>`:''}
+      </dl>
+    </div>
+    <p class="note">أرقام تقريبية بمعادلة ميفلين–سان جيور، وتختلف من شخص لآخر. ابدأ بها وراقب نتائجك 2–3 أسابيع ثم عدّل. مؤشر كتلة الجسم لا يميّز العضلات عن الدهون، فهو مؤشر عام فقط.</p>
+  </section>
+
+  <section class="sec">
+    <h2>يوم نموذجي</h2>
+    <ul class="meals">${d.menu.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>
+    ${sw.length?`<div class="swaps">${sw.map(x=>`<div class="alert info">${x}</div>`).join('')}</div>`:''}
+  </section>
+
+  <section class="sec cols">
+    <div class="yes"><h3>✅ ما تركّز عليه</h3><ul>${li(d.eat)}</ul></div>
+    <div class="nope"><h3>⚠️ ما تقلّله</h3><ul>${li(d.limit)}</ul></div>
+  </section>
+
+  <section class="sec">
+    <h2>ابدأ بهذه الخطوات</h2>
+    <ol class="steps">${li(d.start)}</ol>
+  </section>
+
+  <section class="sec">
+    <h2>بدائل قريبة منك</h2>
+    <div class="alts">${alts.map(x=>`<article class="alt"><span class="em" aria-hidden="true">${x.d.emoji}</span><h3>${x.d.name}</h3><b class="pct">${x.score}%</b><p>${x.d.tag}</p><button class="btn ghost sm" type="button" data-act="open" data-id="${x.d.id}">التفاصيل</button></article>`).join('')}</div>
+    ${R.blocked.length?`<details class="blk"><summary>أنظمة لا ننصح بها لك حاليًا (${R.blocked.length})</summary><ul>${R.blocked.map(b=>`<li><b>${b.d.name}:</b> ${b.why}.</li>`).join('')}</ul></details>`:''}
+  </section>
+
+  <div class="actions">
+    <button class="btn green" type="button" data-act="open" data-id="${d.id}">كل تفاصيل ${d.name}</button>
+    <button class="btn ghost" type="button" data-act="go" data-v="explore">قارن بين الأنظمة</button>
+    <button class="btn ghost" type="button" data-act="copy">نسخ الملخص</button>
+    <button class="btn ghost" type="button" data-act="print">طباعة / حفظ PDF</button>
+    <button class="btn ghost" type="button" data-act="restart">إعادة الاختبار</button>
+  </div>
+  <p class="disclaimer">هذه النتيجة توصية تثقيفية عامة مبنية على إجاباتك فقط، وليست تشخيصًا أو وصفة علاجية. استشر طبيبًا أو أخصائي تغذية قبل أي تغيير كبير في طعامك، خاصةً مع الأمراض المزمنة أو الأدوية.</p>
+  </div>`;
+}
+
+/* ---------- الاستكشاف ---------- */
+const FILTERS=[['all','الكل'],['weight','إنقاص الوزن'],['muscle','بناء العضلات'],['heart','القلب والضغط'],['diabetes','السكري'],['plant','نباتي'],['easy','سهل الاتباع']];
+function mbar(m){return `<div class="mbar" role="img" aria-label="بروتين ${m.p}% كربوهيدرات ${m.c}% دهون ${m.f}%"><i style="flex:${m.p};background:var(--prot)"></i><i style="flex:${m.c};background:var(--carb)"></i><i style="flex:${m.f};background:var(--fat)"></i></div>`;}
+function card(d){
+  return `<article class="dcard"><header><span class="em" aria-hidden="true">${d.emoji}</span><h3>${d.name}</h3></header>
+  <p class="tag">${d.tag}</p>${mbar(d.macros)}
+  <dl class="mini"><div><dt>الصعوبة</dt><dd aria-label="${d.rate.diff} من 5">${dots(d.rate.diff)}</dd></div><div><dt>السرعة</dt><dd aria-label="${d.rate.speed} من 5">${dots(d.rate.speed)}</dd></div><div><dt>المرونة</dt><dd aria-label="${d.rate.flex} من 5">${dots(d.rate.flex)}</dd></div><div><dt>الاستمرار</dt><dd aria-label="${d.rate.sust} من 5">${dots(d.rate.sust)}</dd></div></dl>
+  <div class="acts"><button class="btn ghost sm" type="button" data-act="open" data-id="${d.id}">التفاصيل</button><label class="cmpbox"><input type="checkbox" data-cmp="${d.id}"> قارن</label></div></article>`;
+}
+function renderExplore(){
+  const box=$('#filters');
+  if(!box.dataset.ready){
+    box.innerHTML=FILTERS.map(([k,t])=>`<button type="button" class="chip" data-act="filter" data-k="${k}">${t}</button>`).join('');
+    box.dataset.ready=1;
+  }
+  $$('.chip',box).forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===S.filter)));
+  const q=S.q.trim();
+  const list=DIETS.filter(d=>(S.filter==='all'||d.cats.includes(S.filter))&&(!q||(d.name+' '+d.tag+' '+d.desc).includes(q)));
+  $('#grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><p>لا توجد أنظمة مطابقة لبحثك.</p><button class="btn ghost" type="button" data-act="resetfilter">عرض كل الأنظمة</button></div>`;
+  $('#count').textContent=`${list.length} من ${DIETS.length} أنظمة`;
+  syncCmp();
+}
+function syncCmp(){
+  $$('[data-cmp]').forEach(c=>{c.checked=S.cmp.includes(c.dataset.cmp);});
+  const bar=$('#cmpBar'),n=S.cmp.length;
+  bar.hidden=n===0||$('#view-explore').hidden;
+  $('#cmpTxt').textContent=n<2?'اختر نظامين على الأقل للمقارنة (حتى 3).':`تم اختيار ${n} من 3 أنظمة.`;
+  $('#cmpGo').disabled=n<2;
+}
+function toggleCmp(id,on){
+  if(on){
+    if(S.cmp.length>=3){toast('يمكنك مقارنة 3 أنظمة كحد أقصى');syncCmp();return;}
+    if(!S.cmp.includes(id))S.cmp.push(id);
+  }else S.cmp=S.cmp.filter(x=>x!==id);
+  syncCmp();
+}
+function openCompare(){
+  const ds=S.cmp.map(DIET);
+  const rows=[['الصعوبة',d=>`<span class="dots">${dots(d.rate.diff)}</span>`],['سرعة النتائج',d=>`<span class="dots">${dots(d.rate.speed)}</span>`],['التكلفة (أعلى = أغلى)',d=>`<span class="dots">${dots(d.rate.cost)}</span>`],['المرونة',d=>`<span class="dots">${dots(d.rate.flex)}</span>`],['سهولة الاستمرار',d=>`<span class="dots">${dots(d.rate.sust)}</span>`],['توزيع السعرات',d=>`بروتين ${d.macros.p}% / كربوهيدرات ${d.macros.c}% / دهون ${d.macros.f}%`],['أبرز ميزة',d=>d.pros[0]],['أبرز عيب',d=>d.cons[0]],['لا يناسب',d=>d.notfor[0]]];
+  showDialog(`<h2 id="dlgTitle">مقارنة الأنظمة</h2><div class="tablewrap"><table><thead><tr><th></th>${ds.map(d=>`<th>${d.emoji} ${d.name}</th>`).join('')}</tr></thead><tbody>${rows.map(([t,f])=>`<tr><th scope="row">${t}</th>${ds.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+
+/* ---------- نافذة التفاصيل ---------- */
+function showDialog(inner){
+  const dlg=$('#dlg');
+  $('#dlgBody').innerHTML=`<button class="iconbtn x" type="button" data-act="close" aria-label="إغلاق">✕</button>${inner}`;
+  if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}else dlg.setAttribute('open','');
+  $('#dlgBody').scrollTop=0;
+}
+function openDiet(id){
+  const d=DIET(id);if(!d)return;
+  const sw=(S.result&&S.result.mode==='normal')?swaps(S.result.a):[];
+  const r=d.rate;
+  showDialog(`<h2 id="dlgTitle">${d.emoji} ${d.name}</h2>
+  <p class="lbl" style="color:var(--muted)">${d.tag}</p>
+  <p>${d.desc}</p>
+  ${mbar(d.macros)}<p class="note">توزيع السعرات: بروتين ${d.macros.p}% / كربوهيدرات ${d.macros.c}% / دهون ${d.macros.f}%</p>
+  <div class="dlg-sec"><h3>كيف يعمل؟</h3><p>${d.how}</p></div>
+  <dl class="rates"><div><dt>الصعوبة</dt><dd>${dots(r.diff)}</dd></div><div><dt>سرعة النتائج</dt><dd>${dots(r.speed)}</dd></div><div><dt>التكلفة</dt><dd>${dots(r.cost)}</dd></div><div><dt>المرونة</dt><dd>${dots(r.flex)}</dd></div><div><dt>سهولة الاستمرار</dt><dd>${dots(r.sust)}</dd></div></dl>
+  <div class="cols"><div class="yes"><h3>👍 المزايا</h3><ul>${li(d.pros)}</ul></div><div class="nope"><h3>👎 العيوب</h3><ul>${li(d.cons)}</ul></div></div>
+  <div class="cols"><div class="yes"><h3>✅ ما تركّز عليه</h3><ul>${li(d.eat)}</ul></div><div class="nope"><h3>⚠️ ما تقلّله</h3><ul>${li(d.limit)}</ul></div></div>
+  <div class="dlg-sec"><h3>لا يناسب</h3><ul>${li(d.notfor)}</ul></div>
+  <div class="dlg-sec"><h3>يوم نموذجي</h3><ul class="meals">${d.menu.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>${sw.length?`<div class="swaps">${sw.map(x=>`<div class="alert info">${x}</div>`).join('')}</div>`:''}</div>
+  <div class="dlg-sec"><h3>كيف تبدأ؟</h3><ol class="steps">${li(d.start)}</ol></div>
+  <p class="note">محتوى تثقيفي عام. استشر مختصًا قبل البدء، خاصةً مع الأمراض المزمنة أو الأدوية.</p>`);
+}
+
+/* ---------- أدوات صغيرة ---------- */
+let toastT;
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200);
+}
+function copySummary(){
+  const R=S.result;if(!R||R.mode!=='normal')return;
+  const top=R.ranked[0],g=R.g;
+  const txt=`نتيجتي في ميزان\nالنظام الأنسب: ${top.d.name} (توافق ${top.score}%)\nالسعرات التقديرية: ${N(R.cal)} يوميًا\nبروتين ${g.p} جم / كربوهيدرات ${g.c} جم / دهون ${g.f} جم\n(توصية تثقيفية عامة، استشر مختصًا قبل أي تغيير كبير)`;
+  const fallback=()=>{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('تم نسخ الملخص');}catch(e){toast('تعذّر النسخ');}
+    ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ الملخص'),fallback);else fallback();
+}
+function clearData(){
+  store.del(KEY);S.a=emptyA();S.step=0;S.result=null;navUpdate();
+  toast('تم مسح بياناتك المحفوظة');
+  if(!$('#view-result').hidden||!$('#view-quiz').hidden)go('home');else renderHome();
+}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);store.set(THEME,t);}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const act=t.dataset.act;
+  if(t.tagName==='A')e.preventDefault();
+  switch(act){
+    case 'go':go(t.dataset.v);break;
+    case 'start':startQuiz();break;
+    case 'next':next();break;
+    case 'back':back();break;
+    case 'open':openDiet(t.dataset.id);break;
+    case 'close':$('#dlg').close();break;
+    case 'restart':startQuiz();break;
+    case 'print':window.print();break;
+    case 'copy':copySummary();break;
+    case 'clear':clearData();break;
+    case 'theme':setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');break;
+    case 'filter':S.filter=t.dataset.k;renderExplore();break;
+    case 'resetfilter':S.filter='all';S.q='';$('#search').value='';renderExplore();break;
+    case 'cmp-open':if(S.cmp.length>=2)openCompare();break;
+    case 'cmp-clear':S.cmp=[];syncCmp();break;
+  }
+});
+$('#qBody').addEventListener('change',onQuizChange);
+$('#qBody').addEventListener('input',e=>{if(e.target.type==='number')onQuizChange(e);});
+$('#qForm').addEventListener('submit',e=>{e.preventDefault();next();});
+$('#grid').addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(c)toggleCmp(c.dataset.cmp,c.checked);});
+$('#search').addEventListener('input',e=>{S.q=e.target.value;renderExplore();});
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
+window.addEventListener('popstate',()=>go(location.hash.slice(1)||'home',{noHash:true,focus:false}));
+
+/* ---------- البداية ---------- */
+(function init(){
+  const th=store.get(THEME)||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+  document.documentElement.setAttribute('data-theme',th);
+  try{
+    const saved=JSON.parse(store.get(KEY)||'null');
+    if(saved&&saved.gender&&Array.isArray(saved.conditions)&&Array.isArray(saved.restrictions)){
+      S.a=Object.assign(emptyA(),saved);
+      if(STEPS.every((s,i)=>valid(i)))S.result=analyze(S.a);else S.a=emptyA();
+    }
+  }catch(e){S.a=emptyA();}
+  navUpdate();
+  go(location.hash.slice(1)||'home',{noHash:true,focus:false});
+})();
+})();
+</script>
+</body>
+</html>
